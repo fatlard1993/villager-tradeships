@@ -64,6 +64,11 @@ public class TradeshipPiece extends StructurePiece {
 
 	private volatile Blueprint plan;
 
+	/** The seed the ship was drawn from, which also names it. */
+	public long seed() {
+		return seed;
+	}
+
 	public TradeshipPiece(ShipType ship, BlockPos origin, Rotation heading, long seed, Blueprint plan) {
 		super(ShipStructureRegistration.TRADESHIP_PIECE, 0, bounds(ship, origin, heading, plan));
 		this.ship = ship;
@@ -121,7 +126,7 @@ public class TradeshipPiece extends StructurePiece {
 			placeHelm(level, blueprint, chunkBox);
 			for (Blueprint.Crew hand : blueprint.crew()) {
 				BlockPos at = toWorld(hand.pos());
-				if (chunkBox.isInside(at)) Crew.spawn(level, at, hand, random);
+				if (chunkBox.isInside(at)) Crew.spawn(level, at, hand, random, seed);
 			}
 		} catch (Exception e) {
 			// One bad chunk of a ship beats aborting the chunk's whole decoration pass.

@@ -29,6 +29,15 @@ Every villager aboard comes with a profession and a level already, drawn with th
 
 Midships on the cog, caravel and carrack stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
 
+## The ship's company
+
+With [Village Quests](https://github.com/fatlard1993/village-quests) on the server, each villager ship is a company of its own, not a village. It goes by its own name, like *the Gull's Wake* or *the Patient Heron*, and its standing with you is earned separately from any village on land.
+
+- **The work is a ship's work.** The crew asks for what wears out, runs out or goes over the side at sea: bread when the biscuit's gone green, wool to patch a split sail, string for chafed lines, dried kelp to stop leaking seams. Each trade has its own needs too. A cartographer wants a spyglass, a cleric wants apples for the crew's gums, a fisherman wants to see a tropical fish alive in a bucket. They never ask for anything a ship can't use: no building plots, lamp posts, flags or village defences.
+- **The captain is Captain.** The captain's name is the one the village pool gave them, with the title in front, so "Captain Odile". As well as the usual conversation, the captain will tell you the nearest port and how far it is, and pass on news from other ports. Once the company trusts you, the captain will show you their charts and point you to the nearest wreck.
+
+Sneak and right-click any of them to trade as usual. The sloop has no bell and no villagers, so Village Quests leaves it alone.
+
 ## Where to find them
 
 Out at sea. A ship only goes where it would actually float: the water has to be deep enough under the whole hull to clear the keel, and open for a dozen blocks around it, so you will not find one wedged against a beach or moored in a pond. A spot too tight for a carrack gets something smaller instead. Frozen oceans are left alone; any other ocean will do, and a river if it is ever wide enough.

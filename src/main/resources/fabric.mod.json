@@ -32,7 +32,8 @@
   },
   "suggests": {
     "big-boats-justfatlard": "*",
-    "pandorical": "*"
+    "pandorical": "*",
+    "village-quests-justfatlard": "*"
   },
   "custom": {
     "modmenu": {

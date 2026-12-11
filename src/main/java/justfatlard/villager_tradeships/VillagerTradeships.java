@@ -20,6 +20,16 @@ public class VillagerTradeships implements ModInitializer {
 			justfatlard.villager_tradeships.integration.SeafarerClothes.register();
 			justfatlard.villager_tradeships.integration.ShipSounds.register();
 		}
+		// Optional: with Village Quests a ship's bell is a ship's company rather than a village, with
+		// its own name and work, and its captain has things to say. One from before it knew about
+		// ships has none of that to offer, and the ships sail on as villages there.
+		if (FabricLoader.getInstance().isModLoaded("village-quests-justfatlard")) {
+			try {
+				justfatlard.villager_tradeships.integration.ShipsCompany.register();
+			} catch (LinkageError e) {
+				LOGGER.warn("Village Quests is too old to know a ship from a village; update it for the ship's company: {}", e.toString());
+			}
+		}
 		LOGGER.info("Villager Tradeships loaded");
 	}
 }

@@ -20,6 +20,11 @@ first too. It is never bundled and only a suggestion in `fabric.mod.json`: `inte
 and `integration/ShipSounds` are the only classes that name a Pandorical type, and they are only
 reached when Pandorical is loaded.
 
+The ship's company compiles against `../village-quests/build/libs/` the same way, so build village-quests
+first as well. `integration/ShipsCompany` and `integration/ShipsWork` are the only classes that name
+a village-quests type, reached only when it is loaded; a village-quests from before `Vessels` existed
+is caught at registration and logged, and the ships stay plain villages there.
+
 ## Where it came from
 
 The hull, the rigging and the water soundings are Pillager Pirates', forked rather than shared: the
@@ -103,6 +108,23 @@ and back and as the whole sheet, to look at.
 ```bash
 python3 generate_seafarer_textures.py --preview /tmp/crew
 ```
+
+## The ship's company
+
+Village Quests makes a village of any bell, so every villager ship becomes one. `ShipsCompany`
+registers a `Vessels` finder that answers for a bell inside a tradeship structure, reading the seed
+off its `TradeshipPiece`. For a ship big-boats has sailed away from where it was built, it reads the
+seed off the crew standing near the bell instead: every hand carries a
+`villager-tradeships-justfatlard.ship.<seed in hex>` tag. The seed names the ship (`ShipNames`), so a ship
+keeps its name across restarts. Hands spawned before the ship tag existed are only found through the
+structure.
+
+The captain is renamed on every load to "Captain" plus the name Village Quests gave them, once.
+Their three topics are universal dialogue options that only a captain returns. The port and wreck
+searches are the ones a cartographer's map runs, at most once per captain per server run.
+
+`ShipsWork` is the `aboard` generator: fetch quests for what a ship uses, some for anyone and some for
+one profession. The sloop carries no bell, so none of this touches it.
 
 ## Testing a change
 
