@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "villager-tradeships-justfatlard:cog",
+      "weight": 4
+    },
+    {
+      "structure": "villager-tradeships-justfatlard:caravel",
+      "weight": 3
+    },
+    {
+      "structure": "villager-tradeships-justfatlard:carrack",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 1360270981,
+    "exclusion_zone": {
+      "other_set": "minecraft:ocean_monuments",
+      "chunk_count": 4
+    }
+  }
+}

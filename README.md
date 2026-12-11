@@ -1,0 +1,92 @@
+# Villager Tradeships
+
+Villagers have put to sea.
+
+Out on open water there are trading ships now: whole, afloat, and crewed by villagers who already know their trade. They are built the way [Pillager Pirates](https://github.com/fatlard1993/pillager-pirates)' ships are, two woods, flared hulls, log masts, a raised stern with a cabin in it, but these fly a trading house's colours, carry cargo instead of plunder, and are glad to see you.
+
+## The three ships
+
+| | Size | Rig | Aboard | Company |
+|---|---|---|---|---|
+| **Cog** | 14 × 7 | One square sail | A small stern cabin with the ship's papers and stores, cargo in the hold | 2 villagers, 1 or 2 wandering traders |
+| **Caravel** | 22 × 9 | Two fore-and-aft sails and a jib | A captain's cabin with the chart table, a bunk and the captain's chest; cargo in the hold | 3 villagers and a captain, 1 or 2 wandering traders |
+| **Carrack** | 30 × 11 | Three masts: two square-rigged, a gaff sail on the mizzen, a crow's nest | A forecastle and a two-storey stern castle; a tween deck stacked with cargo amidships and a hold under it | 5 villagers, a captain, a fisherman lookout in the nest, 2 or 3 wandering traders |
+
+Every ship is drawn from its own seed, so no two are quite alike: the hull and deck woods are paired from the oak, spruce and birch villages build with; the sails are white, now and then yellow, with a band in the house's colour; and every masthead and the stern fly the house flag, a lozenge in a border on a green, blue, cyan, red, purple or orange field.
+
+## The company
+
+Every villager aboard comes with a profession and a level already, drawn with the ship: mostly apprentices and journeymen, a few experts and masters, and the captain always an expert or a master. Fishermen and cartographers sign on most often; nitwits stay ashore. Sailors come from every village there is, so a ship's crew is a mix of plains, desert, jungle, savanna, snow, swamp and taiga villagers.
+
+**Every level's trades.** A villager that worked its way up in a village has its first level's trades, then its second's, and so on. One that comes aboard at journeyman has all of those too, not just the journeyman's: talk to it and its whole list is there, and it keeps levelling from where it is.
+
+**They restock.** Each villager's workstation is set on the deck it stands on, a barrel for a fisherman, a lectern for a librarian, a cartography table in the captain's cabin, so a crew you have bought out restocks the way a village does.
+
+**Wandering traders** sail on every ship, and stay: the despawn timer a wandering trader normally keeps is never started, so the trader you found aboard is there when you come back.
+
+Midships stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
+
+## Where to find them
+
+Out at sea. A ship only goes where it would actually float: the water has to be deep enough under the whole hull to clear the keel, and open for a dozen blocks around it, so you will not find one wedged against a beach or moored in a pond. A spot too tight for a carrack gets something smaller instead. Frozen oceans are left alone; any other ocean will do, and a river if it is ever wide enough.
+
+They are a little more common than pirate ships, roughly one to every 380 blocks of open ocean, and never right beside an ocean monument. Lanterns on the rails and the castles light them after dark. To go straight to one:
+
+```
+/locate structure #villager-tradeships-justfatlard:tradeship
+```
+
+or name a particular kind, e.g. `villager-tradeships-justfatlard:carrack`.
+
+## Going aboard
+
+Every ship has a boarding ladder up each side amidships, with a gate in the rail at the top. Swim or row up to it. Villagers cannot open gates and the rails are too high for them to jump, so the company stays aboard.
+
+- A **hatch** beside the mainmast opens onto a ladder down into the hold.
+- The raised decks at either end are reached by a **ladder** on the wall facing midships, next to the cabin door.
+- The carrack has a **crow's nest**, with a ladder up the back of the mast and the lookout already in it.
+
+The hull is watertight until you make it otherwise. Break a plank below the waterline and the sea comes in.
+
+Setting foot on a ship earns **Permission to Come Aboard**.
+
+## What they are carrying
+
+| Chest | Found | Holds |
+|---|---|---|
+| **Captain's** | The captain's cabin | A buried treasure map or an ocean monument map, always; emeralds, a compass, clock or spyglass, a book and quill, sometimes a heart of the sea |
+| **Cargo** | The hold, the tween deck | Trade goods: emeralds, wheat, wool, paper, sugar, cocoa, leather, dyes, glass bottles, amethyst; now and then gold, a diamond, an enchanted book or a record |
+| **Stores** | Barrels in the hold and the cabins | The crew's food, planks, torches, string; sometimes a fishing rod or a cake |
+
+## Sailing one home
+
+With [big-boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel, rated for exactly that ship: Tonnage I on a cog, Tonnage II on a caravel, Tonnage III on a carrack. Throw a christening bottle at her and she is yours to sail, company and all.
+
+Every ship fits the helm it carries with a twentieth of the helm's capacity to spare, and every block of it is joined to the rest, so nothing is left hanging in the air where she used to be. Without big-boats the wheel is simply empty.
+
+## What they wear
+
+With [Pandorical](https://github.com/fatlard1993/pandorical) on the server and on your client, the company dresses for the sea. The sailors go in one of three rigs: a white sailor's cap with a navy and white striped shirt and a red neckerchief; a yellow sou'wester and oilskins; or a red knitted watch cap and a cream cable-knit jumper. The captain wears a peaked cap with a gold badge and a navy reefer jacket with gold buttons and epaulettes. The wandering traders aboard wear a broad felt hat and a long teal sea coat edged in gold over their own robes, a satchel strap across the chest. Each one always wears the same outfit.
+
+The clothes are drawn over the villagers' own textures and their professions' robes, so the badge on the belly still shows each villager's level. A cartographer keeps its monocle and a librarian its spectacles. Without Pandorical, on either side, they are plain villagers in their professions' robes.
+
+## Changing it
+
+Everything about where ships go and what is on them is datapack data under `data/villager-tradeships-justfatlard/`, and can be overridden by a datapack of your own:
+
+- `worldgen/structure_set/tradeships.json`: how often ships appear, and the mix of kinds.
+- `tags/worldgen/biome/has_structure/tradeship.json`: which biomes are searched. The water check still has the final say.
+- `loot_table/chests/`: the three chests.
+- `worldgen/structure/<ship>.json`: the `spawn_overrides` there keeps monsters from spawning on deck at night.
+
+## Installing
+
+Server-side. The ships are built entirely from vanilla blocks and mobs, so players connect with an unmodified client and see everything. Pandorical is optional: with it on the server and on a player's client, that player sees the company in sea clothes; everyone else sees plain villagers. Singleplayer works too. It targets the Minecraft, Fabric Loader and Fabric API versions declared in this mod's `gradle.properties`.
+
+## Development
+
+Building, the tests and how a ship is drawn are in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

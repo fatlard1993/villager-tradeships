@@ -1,0 +1,110 @@
+# Villager Tradeships - Development Guide
+
+For what the mod is and how it plays, see [README.md](README.md).
+
+## Building
+
+```bash
+./gradlew build
+```
+
+The jar lands in `build/libs/`. Version targets live in `gradle.properties`.
+
+The big-boats integration compiles against `../big-boats/build/libs/`, looking for the jar named by
+the `mod_version` in big-boats' own `gradle.properties`, so build big-boats first. The tests read its
+capacity table too. It is never bundled; at runtime the helm is only placed when big-boats is
+installed.
+
+The crew's sea clothes compile against `../pandorical/build/libs/` the same way, so build Pandorical
+first too. It is never bundled and only a suggestion in `fabric.mod.json`: `integration/SeafarerClothes`
+and `integration/ShipSounds` are the only classes that name a Pandorical type, and they are only
+reached when Pandorical is loaded.
+
+## Where it came from
+
+The hull, the rigging and the water soundings are Pillager Pirates', forked rather than shared: the
+two mods' ships are meant to grow apart, and a shared library would tie every change to one to a
+release of the other. `ship/Hull`, `worldgen/TradeshipStructure` and most of `ship/Shipwright`'s
+fittings are still close to their pirate originals, so a fix to one is worth looking for in the other.
+
+## Tests
+
+```bash
+./gradlew test
+```
+
+`ShipTest` draws every ship type across a few hundred seeds and holds three things a player taking a
+ship depends on:
+
+- **It fits its helm.** Counted the way a big-boats helm counts, against big-boats' own capacity
+  for the ship's Tonnage, with a twentieth to spare. The cog is the tight one.
+- **It is one piece.** A helm's flood fill goes face to face; anything joined only at an edge is left
+  floating when the ship sails.
+- **The hold stays dry.** The sea spreads sideways and down through air and through anything
+  waterloggable.
+
+`CrewTest` holds the company: every villager between the first level and the last, a workstation
+of its profession aboard for each one, a wandering trader on every ship, and one captain on the
+caravel and the carrack.
+
+The game tests run in a client: `SmokeTest` brings a world up with the mod, and at the full level
+(`-Ptest.level=full`, or `mc-test --full villager-tradeships`) `CrewAboard` puts a carrack to sea
+through the piece worldgen uses and checks its company as a player finds it: every villager carrying
+more trades than its own level alone gives, every wandering trader staying, and every villager
+having claimed its workstation.
+
+## How a ship gets built
+
+- `ship/Shipwright` draws a whole ship into a `Blueprint` from its type and a seed, in the ship's
+  own frame: bow toward +z, keel on x = 0, waterline at y = 0. It draws the company too, each
+  villager with its profession and level, and sets its workstation on the deck it stands on. It
+  never looks at the world, which is what lets every chunk the ship crosses redraw it and agree.
+- `ship/Hull` is the hull as a solid: `inside(x, y, z)`. The shell is every inside block with outside
+  next to it, so the hold is watertight by construction.
+- `worldgen/TradeshipStructure` sounds the water before committing: deep water under the whole hull
+  at full draft, open water in a ring well clear of it, at any of the four headings.
+- `worldgen/TradeshipPiece` turns the blueprint to its heading and writes the part that lands in each
+  chunk, then fills containers, puts the house lozenge on the banners, and spawns the hands whose
+  anchor block is in that chunk.
+
+## The company's trades
+
+`ship/Crew` puts a villager aboard at its drawn level with the experience that level starts at (never
+none: a first-level villager with none may still give up its profession). It does not make the
+villager's offers. Some trades are explorer maps, made by searching the world for a structure, and
+that search must not run on a worldgen thread; vanilla makes a villager's offers the first time
+somebody trades with it, on the server thread, and so does this.
+
+Vanilla only ever adds the trades of the level a villager has just reached. `mixin/VillagerMixin`
+runs at the head of `Villager.updateTrades` while a crew villager's offer list is still empty, which
+is the moment it is first filled, and adds each earlier level's trade set before vanilla adds its
+current one. Only villagers with the `villager-tradeships-justfatlard.crew` entity tag are touched.
+
+A wandering trader aboard has its despawn delay left at zero, which is the timer never started.
+
+## The crew's clothes
+
+Every hand is given the `villager-tradeships-justfatlard.crew` entity tag when it is spawned, which
+is saved with it, and the captain `villager-tradeships-justfatlard.captain` as well. With Pandorical
+loaded, `integration/SeafarerClothes` gives each tagged villager and wandering trader an entity
+overlay every time it loads (Pandorical keeps overlays in memory only): the captain's sheet, one of
+three sailors' picked from the UUID, or the sea trader's.
+
+Pandorical draws an overlay on a villager above its biome, profession and level layers; anything
+lower would be hidden under the profession's robe. The sheets leave the level badge clear so the
+level still shows, and every villager cap covers the top five rows of the hat shell, which is where
+the professions' own hats are.
+
+The five sheets in `assets/.../textures/entity/crew/` are drawn by `generate_seafarer_textures.py`,
+pixel by pixel on the vanilla villager layout. It needs no Pillow and writes the same bytes every
+run. `--preview DIR` also writes each sheet over a plains librarian or the wandering trader, front
+and back and as the whole sheet, to look at.
+
+```bash
+python3 generate_seafarer_textures.py --preview /tmp/crew
+```
+
+## Testing a change
+
+`/place structure villager-tradeships-justfatlard:<ship> <x> <y> <z>` over deep ocean places one on
+demand (it runs the same water check, so it refuses over land).

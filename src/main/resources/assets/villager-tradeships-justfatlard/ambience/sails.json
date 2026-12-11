@@ -1,0 +1,9 @@
+{
+  "family": "added",
+  "kind": "bed",
+  "sound": "minecraft:item.elytra.flying",
+  "volume": 0.25,
+  "pitch": 0.8,
+  "amount": "value(\"villager-tradeships-justfatlard:aboard\") * outside * (0.3 + gust * 0.7)",
+  "subtitle": "Wind in the sails"
+}
