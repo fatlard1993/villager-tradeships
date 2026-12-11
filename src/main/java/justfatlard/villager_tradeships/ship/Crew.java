@@ -106,6 +106,9 @@ public final class Crew {
 			.withLevel(hand.level());
 		villager.setVillagerData(data);
 		villager.setVillagerXp(Math.max(1, VillagerData.getMinXpPerLevel(hand.level())));
+		// Its brain was made for the profession it was created with, none: left so, it takes any
+		// workstation and lets each go the tick after, never working, never restocking.
+		villager.refreshBrain(level.getLevel());
 
 		villager.setPersistenceRequired();
 		villager.addTag(TAG);

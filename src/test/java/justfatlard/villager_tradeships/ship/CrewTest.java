@@ -1,6 +1,8 @@
 package justfatlard.villager_tradeships.ship;
 
 import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
@@ -10,8 +12,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import java.util.ArrayDeque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -73,5 +78,56 @@ class CrewTest {
 			if (type == ShipType.SLOOP) assertTrue(traders <= 2, "sloop seed " + seed + " crowded with " + traders + " traders");
 			assertEquals(type == ShipType.COG || type == ShipType.SLOOP ? 0 : 1, captains, type.id + " seed " + seed + " captains");
 		}
+	}
+
+	/**
+	 * A villager claims only a workstation it can walk to, so each sailor has to reach one of its
+	 * profession's on the deck it was put on. The crow's nest is the narrow one: a topsail hung a block
+	 * lower cuts it in two, the lookout on one side and his barrel on the other.
+	 */
+	@ParameterizedTest
+	@EnumSource(ShipType.class)
+	void everySailorCanWalkToAWorkstation(ShipType type) {
+		for (long seed = 0; seed < SEEDS; seed++) {
+			Blueprint plan = Shipwright.draw(type, seed);
+			for (Blueprint.Crew hand : plan.crew()) {
+				if (hand.hand() != Blueprint.Hand.SAILOR) continue;
+				BlockState bench = Shipwright.workstation(hand.profession()).getBlock().defaultBlockState();
+				assertTrue(reachesBench(plan, hand.pos(), bench), type.id + " seed " + seed + ": the "
+					+ hand.profession().identifier().getPath() + " at " + hand.pos().toShortString()
+					+ " cannot walk to a " + bench.getBlock());
+			}
+		}
+	}
+
+	/** Walks the level {@code from} stands on, as far as there is floor and headroom. */
+	private static boolean reachesBench(Blueprint plan, BlockPos from, BlockState bench) {
+		Set<BlockPos> seen = new HashSet<>();
+		ArrayDeque<BlockPos> open = new ArrayDeque<>();
+		open.add(from);
+		seen.add(from);
+		while (!open.isEmpty()) {
+			BlockPos at = open.poll();
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					if (plan.get(at.getX() + dx, at.getY(), at.getZ() + dz).getBlock().defaultBlockState() == bench) return true;
+				}
+			}
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				BlockPos next = at.relative(side);
+				if (!seen.add(next)) continue;
+				if (plan.get(next.getX(), next.getY() - 1, next.getZ()).isSolid()
+						&& passable(plan.get(next.getX(), next.getY(), next.getZ()))
+						&& passable(plan.get(next.getX(), next.getY() + 1, next.getZ()))) {
+					open.add(next);
+				}
+			}
+		}
+		return false;
+	}
+
+	/** A ladder is walked through, the way the game's pathfinding does. */
+	private static boolean passable(BlockState state) {
+		return state.isAir() || state.is(Blocks.LADDER);
 	}
 }

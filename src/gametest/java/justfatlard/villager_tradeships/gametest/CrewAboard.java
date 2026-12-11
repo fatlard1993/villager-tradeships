@@ -13,12 +13,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -47,6 +49,8 @@ public final class CrewAboard implements FabricClientGameTest {
 			int y = origin.getY();
 			int z = origin.getZ();
 			server.runCommand("gamemode spectator @a");
+			// A test world's clock stands at midnight's end, when villagers rest and walk to no workstation.
+			server.runCommand("time set noon");
 			for (int strip = -24; strip <= 24; strip += 16) {
 				server.runCommand("fill %d %d %d %d %d %d minecraft:water"
 					.formatted(x - 12, y - 6, z + strip, x + 12, y - 1, z + strip + 15));
@@ -82,10 +86,36 @@ public final class CrewAboard implements FabricClientGameTest {
 		for (Villager villager : level.getEntitiesOfClass(Villager.class, new AABB(at).inflate(24), Crew::isCrew)) {
 			if (villager.getBrain().getMemory(MemoryModuleType.JOB_SITE).isEmpty()) {
 				return "a " + villager.getVillagerData().profession().getRegisteredName() + " at "
-					+ villager.blockPosition().toShortString() + " has not claimed a workstation";
+					+ villager.blockPosition().toShortString() + " has not claimed a workstation" + why(level, villager);
 			}
 		}
 		return "";
+	}
+
+	/** What a villager without a workstation was doing, and what stood between it and each one it could take. */
+	private static String why(ServerLevel level, Villager villager) {
+		StringBuilder why = new StringBuilder(": at day time ").append(level.getOverworldClockTime() % 24000)
+			.append(", ").append(villager.getBrain().getActiveNonCoreActivity().map(Object::toString).orElse("no activity"))
+			.append(", eyeing ").append(villager.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE)
+				.map(site -> site.pos().toShortString()).orElse("nothing"));
+		level.getPoiManager().findAll(villager.getVillagerData().profession().value().acquirableJobSite(), pos -> true,
+				villager.blockPosition(), 24, PoiManager.Occupancy.ANY).forEach(bench -> {
+			Path path = villager.getNavigation().createPath(bench, 1);
+			why.append("; ").append(bench.toShortString())
+				.append(level.getPoiManager().exists(bench, type -> true) ? "" : " (no point of interest)")
+				.append(path == null ? " no path" : path.canReach() ? " reachable" : " path ends at " + path.getTarget().toShortString())
+				.append(level.getPoiManager().findAll(type -> true, bench::equals, bench, 0, PoiManager.Occupancy.HAS_SPACE)
+					.findAny().isPresent() ? ", free" : ", taken");
+		});
+		why.append(". The crew:");
+		level.getEntitiesOfClass(Villager.class, new AABB(villager.blockPosition()).inflate(32), Crew::isCrew).forEach(hand -> why
+			.append(" ").append(hand.getVillagerData().profession().getRegisteredName()).append(" at ")
+			.append(hand.blockPosition().toShortString()).append(" works ")
+			.append(hand.getBrain().getMemory(MemoryModuleType.JOB_SITE).map(site -> site.pos().toShortString()).orElse("-"))
+			.append(" eyes ")
+			.append(hand.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).map(site -> site.pos().toShortString()).orElse("-"))
+			.append(";"));
+		return why.toString();
 	}
 
 	private static String check(ServerLevel level, BlockPos at, long villagersDrawn, long tradersDrawn) {

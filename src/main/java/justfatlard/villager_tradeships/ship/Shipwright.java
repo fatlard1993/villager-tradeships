@@ -266,7 +266,7 @@ public final class Shipwright {
 		mast(main, mainTop);
 		squareSail(main, deckY + 10, 5, deckY + 4);
 		int nest = crowsNest(main, deckY + 11);
-		squareSail(main, deckY + 18, 4, deckY + 13);
+		squareSail(main, deckY + 18, 4, deckY + 14);
 		masthead(main, mainTop);
 
 		int fore = 21;
