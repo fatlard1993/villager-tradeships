@@ -1,7 +1,7 @@
 package justfatlard.villager_tradeships.ship;
 
 /**
- * The three hulls a villager trading house puts to sea in, and the dimensions each is drawn to.
+ * The hulls a villager trading house puts to sea in, and the sloop wandering traders sail alone, and the dimensions each is drawn to.
  *
  * <p>Every ship is drawn bow toward +z with its keel on the centreline, and y measured from the
  * waterline: {@code y = 0} is the top layer of water, so the hull below it is what sits in the sea
@@ -15,6 +15,7 @@ package justfatlard.villager_tradeships.ship;
  * Layers past the end of the array are full beam.
  */
 public enum ShipType {
+	SLOOP("sloop", 1, 11, 2, 1, 1, new int[] {2}, 0.6),
 	COG("cog", 1, 14, 3, 2, 2, new int[] {3, 1}, 0.5),
 	CARAVEL("caravel", 2, 22, 4, 3, 2, new int[] {4, 2, 1}, 0.7),
 	CARRACK("carrack", 3, 30, 5, 4, 3, new int[] {5, 3, 2, 1}, 0.5);
@@ -38,6 +39,11 @@ public enum ShipType {
 		this.deck = deck;
 		this.bilge = bilge;
 		this.bowFullness = bowFullness;
+	}
+
+	/** Whether the ship's rail is a fence on the deck rather than one topping a planked bulwark. */
+	public boolean railOnly() {
+		return this == SLOOP || this == COG;
 	}
 
 	public int keelY() {

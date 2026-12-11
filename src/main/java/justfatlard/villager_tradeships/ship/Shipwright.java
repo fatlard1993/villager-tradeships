@@ -141,8 +141,9 @@ public final class Shipwright {
 
 	private Blueprint build() {
 		hull.draw(plan, wood, trim);
-		bulwarks(type != ShipType.COG);
+		bulwarks(!type.railOnly());
 		switch (type) {
+			case SLOOP -> sloop();
 			case COG -> cog();
 			case CARAVEL -> caravel();
 			case CARRACK -> carrack();
@@ -150,7 +151,35 @@ public final class Shipwright {
 		return plan;
 	}
 
-	// ---------------------------------------------------------------- the three ships
+	// ---------------------------------------------------------------- the ships
+
+	/**
+	 * Wandering traders out on their own: one gaff-rigged mast, a chest of what they are selling and
+	 * nobody else aboard. No bell, so nothing on it takes the boat for a village.
+	 */
+	private void sloop() {
+		helm(deckY + 1, 2);
+
+		int mast = 6;
+		int top = deckY + 8;
+		mast(mast, top);
+		gaffSail(mast, deckY + 3, 2, top - 1);
+		masthead(mast, top);
+		BlockPos tip = bowsprit(new int[][] {{1, 1}, {2, 2}, {2, 3}});
+		jib(mast, top - 2, tip.getZ(), tip.getY());
+
+		int gangway = 4;
+		gangway(gangway);
+		int bow = hull.bowZ();
+		plan.container(new BlockPos(1, deckY + 1, bow - 2), chest(Direction.WEST), CARGO);
+		plan.container(new BlockPos(-1, deckY + 1, bow - 2), barrel(), STORES);
+		sternFlag(deckY + 1);
+		deckLantern(hull.halfWidth(deckY, mast + 2), mast + 2);
+		deckLantern(-hull.halfWidth(deckY, mast + 2), mast + 2);
+
+		List<BlockPos> deck = spots(deckY + 1, 3, bow - 1);
+		station(deck, Blueprint.Hand.TRADER, null, 0, random.nextBoolean() ? 2 : 1);
+	}
 
 	private void cog() {
 		int roof = castle(0, 2, deckY, 2, true);
@@ -387,9 +416,9 @@ public final class Shipwright {
 		plan.set(x, y, z, lantern(true));
 	}
 
-	/** A lantern standing on the rail: a cog's rail is a fence on the deck, anything bigger's tops a bulwark. */
+	/** A lantern standing on the rail, whether a fence on the deck or one topping a bulwark. */
 	private void deckLantern(int x, int z) {
-		plan.set(x, deckY + (type == ShipType.COG ? 2 : 3), z, lantern(false));
+		plan.set(x, deckY + (type.railOnly() ? 2 : 3), z, lantern(false));
 	}
 
 	/**

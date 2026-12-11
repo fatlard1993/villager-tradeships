@@ -4,13 +4,16 @@ Villagers have put to sea.
 
 Out on open water there are trading ships now: whole, afloat, and crewed by villagers who already know their trade. They are built the way [Pillager Pirates](https://github.com/fatlard1993/pillager-pirates)' ships are, two woods, flared hulls, log masts, a raised stern with a cabin in it, but these fly a trading house's colours, carry cargo instead of plunder, and are glad to see you.
 
-## The three ships
+## The ships
 
 | | Size | Rig | Aboard | Company |
 |---|---|---|---|---|
+| **Sloop** | 11 × 5 | One gaff sail and a jib | A chest of trade goods and a barrel of stores on deck | 1 or 2 wandering traders, nobody else |
 | **Cog** | 14 × 7 | One square sail | A small stern cabin with the ship's papers and stores, cargo in the hold | 2 villagers, 1 or 2 wandering traders |
 | **Caravel** | 22 × 9 | Two fore-and-aft sails and a jib | A captain's cabin with the chart table, a bunk and the captain's chest; cargo in the hold | 3 villagers and a captain, 1 or 2 wandering traders |
 | **Carrack** | 30 × 11 | Three masts: two square-rigged, a gaff sail on the mizzen, a crow's nest | A forecastle and a two-storey stern castle; a tween deck stacked with cargo amidships and a hold under it | 5 villagers, a captain, a fisherman lookout in the nest, 2 or 3 wandering traders |
+
+The sloop is the wandering traders' own boat, out on the water without a village behind it. The other three belong to villager trading houses.
 
 Every ship is drawn from its own seed, so no two are quite alike: the hull and deck woods are paired from the oak, spruce and birch villages build with; the sails are white, now and then yellow, with a band in the house's colour; and every masthead and the stern fly the house flag, a lozenge in a border on a green, blue, cyan, red, purple or orange field.
 
@@ -24,7 +27,7 @@ Every villager aboard comes with a profession and a level already, drawn with th
 
 **Wandering traders** sail on every ship, and stay: the despawn timer a wandering trader normally keeps is never started, so the trader you found aboard is there when you come back.
 
-Midships stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
+Midships on the cog, caravel and carrack stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
 
 ## Where to find them
 
@@ -60,7 +63,7 @@ Setting foot on a ship earns **Permission to Come Aboard**.
 
 ## Sailing one home
 
-With [big-boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel, rated for exactly that ship: Tonnage I on a cog, Tonnage II on a caravel, Tonnage III on a carrack. Throw a christening bottle at her and she is yours to sail, company and all.
+With [big-boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel, rated for exactly that ship: Tonnage I on a sloop or a cog, Tonnage II on a caravel, Tonnage III on a carrack. Throw a christening bottle at her and she is yours to sail, company and all.
 
 Every ship fits the helm it carries with a twentieth of the helm's capacity to spare, and every block of it is joined to the rest, so nothing is left hanging in the air where she used to be. Without big-boats the wheel is simply empty.
 

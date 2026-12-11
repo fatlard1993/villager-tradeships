@@ -1,6 +1,10 @@
 {
   "structures": [
     {
+      "structure": "villager-tradeships-justfatlard:sloop",
+      "weight": 3
+    },
+    {
       "structure": "villager-tradeships-justfatlard:cog",
       "weight": 4
     },
