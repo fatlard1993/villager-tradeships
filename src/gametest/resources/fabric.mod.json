@@ -3,13 +3,14 @@
 	"id": "villager-tradeships-gametest",
 	"version": "1.0.0",
 	"name": "Villager Tradeships game tests",
-	"description": "A world comes up with the mod, and a ship's crew comes aboard stocked.",
+	"description": "A world comes up with the mod, a ship's crew comes aboard stocked, and the pictures for the readme and the mod page.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.villager_tradeships.gametest.SmokeTest",
-			"justfatlard.villager_tradeships.gametest.CrewAboard"
+			"justfatlard.villager_tradeships.gametest.CrewAboard",
+			"justfatlard.villager_tradeships.gametest.Showcase"
 		]
 	},
 	"depends": {

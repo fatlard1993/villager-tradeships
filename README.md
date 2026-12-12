@@ -4,6 +4,12 @@ Villagers have put to sea.
 
 Out on open water there are trading ships now: whole, afloat, and crewed by villagers who already know their trade. They are built the way [Pillager Pirates](https://github.com/fatlard1993/pillager-pirates)' ships are, two woods, flared hulls, log masts, a raised stern with a cabin in it, but these fly a trading house's colours, carry cargo instead of plunder, and are glad to see you.
 
+## Screenshots
+
+![A carrack afloat: three masts, square sails banded in her house's colour, flags at every masthead, her lookout in the crow's nest](screenshots/carrack.png)
+![A caravel, a cog and a sloop at sea together, each flying its own house's colours](screenshots/fleet.png)
+![The carrack's main deck: seafaring villagers and wandering traders about the ship's bell](screenshots/crew.png)
+
 ## The ships
 
 | | Size | Rig | Aboard | Company |
