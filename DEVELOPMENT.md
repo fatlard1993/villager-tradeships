@@ -92,18 +92,22 @@ A wandering trader aboard has its despawn delay left at zero, which is the timer
 Every hand is given the `villager-tradeships-justfatlard.crew` entity tag when it is spawned, which
 is saved with it, and the captain `villager-tradeships-justfatlard.captain` as well. With Pandorical
 loaded, `integration/SeafarerClothes` gives each tagged villager and wandering trader an entity
-overlay every time it loads (Pandorical keeps overlays in memory only): the captain's sheet, one of
-three sailors' picked from the UUID, or the sea trader's.
+overlay every time it loads (Pandorical keeps overlays in memory only): the captain's sheet, the
+sheet named for the villager's profession, or the sea trader's. A profession with no sheet of its
+own, another mod's, wears the plain sailor's; `CrewTest` fails if any profession that can sign on is
+one of those.
 
 Pandorical draws an overlay on a villager above its biome, profession and level layers; anything
 lower would be hidden under the profession's robe. The sheets leave the level badge clear so the
 level still shows, and every villager cap covers the top five rows of the hat shell, which is where
-the professions' own hats are.
+the professions' own hats are. The farmer's and the fisherman's hats also reach out over the brim
+plate, so the steward's and the lookout's hats have brims at least as wide.
 
-The five sheets in `assets/.../textures/entity/crew/` are drawn by `generate_seafarer_textures.py`,
+The sixteen sheets in `assets/.../textures/entity/crew/` are drawn by `generate_seafarer_textures.py`,
 pixel by pixel on the vanilla villager layout. It needs no Pillow and writes the same bytes every
-run. `--preview DIR` also writes each sheet over a plains librarian or the wandering trader, front
-and back and as the whole sheet, to look at.
+run. `--preview DIR` also writes each sheet over a plains villager of its own profession or the
+wandering trader, front and back and as the whole sheet, to look at: a profession's hat or robe
+showing past its clothes shows there.
 
 ```bash
 python3 generate_seafarer_textures.py --preview /tmp/crew

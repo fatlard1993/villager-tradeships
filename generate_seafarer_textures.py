@@ -19,14 +19,15 @@ the boxes as VillagerModel.createBodyModel (26.4) declares them:
               on the front of the bar, columns 46-49.
     legs      4x12x4  at 0,22    (only the shins show below the robe)
 
-Five sheets: three sailors and the captain for the villagers, and the sea trader for the wandering
-traders. Vanilla's textures are only read to render the previews; the sheets are drawn from nothing.
+Sixteen sheets: one for each profession that signs on, dressed as the place it fills aboard (the
+armourer is the master-at-arms, the butcher the cook), the captain's, a plain sailor's for a trade
+with none of its own, and the sea trader's for the wandering traders. Vanilla's textures are only read to render the previews; the sheets are drawn from nothing.
 
 Pure stdlib. Deterministic: re-running produces identical bytes.
 
 Usage: python3 generate_seafarer_textures.py [path/to/minecraft.jar] [--preview DIR]
-    --preview DIR   also write each sheet over a vanilla villager (a plains librarian, at the
-                    journeyman's iron badge) or the wandering trader, as a front and back view and as
+    --preview DIR   also write each sheet over a vanilla villager of its own profession (a plains
+                    one, at the journeyman's iron badge) or the wandering trader, as a front and back view and as
                     the whole sheet, scaled up, plus all of them side by side.
 """
 
@@ -61,6 +62,17 @@ BOOT, BOOT_DARK = (46, 34, 28, 255), (30, 22, 18, 255)
 TEAL, TEAL_DARK = (30, 104, 110, 255), (18, 70, 76, 255)
 FELT, FELT_DARK = (96, 64, 40, 255), (66, 44, 28, 255)
 BLACK = (24, 22, 26, 255)
+STEEL, STEEL_DARK = (168, 172, 178, 255), (112, 116, 124, 255)
+COAT_RED, COAT_RED_DARK = (140, 30, 32, 255), (96, 20, 22, 255)
+CREAM, CREAM_DARK = (226, 214, 184, 255), (188, 174, 142, 255)
+CANVAS, CANVAS_DARK = (200, 186, 150, 255), (160, 146, 112, 255)
+STRAW, STRAW_DARK = (214, 182, 102, 255), (166, 134, 64, 255)
+GREEN, GREEN_DARK = (58, 96, 52, 255), (38, 66, 34, 255)
+PURPLE, PURPLE_DARK = (104, 52, 128, 255), (70, 32, 88, 255)
+SOOT, SOOT_DARK = (52, 50, 54, 255), (34, 32, 36, 255)
+TAR = (30, 26, 24, 255)
+BROWN, BROWN_DARK = (128, 92, 58, 255), (92, 64, 38, 255)
+BLOOD = (120, 24, 24, 255)
 
 
 # ---------------------------------------------------------------- the model's boxes
@@ -399,11 +411,350 @@ def sea_trader():
     return sheet
 
 
+# ---------------------------------------------------------------- the ship's company, by trade
+#
+# A crew villager wears the clothes of the place it fills aboard, which is its profession put to sea:
+# the armourer is the master-at-arms, the butcher the cook, and so on. Three of them are the sailors'
+# clothes with the tools of the job added.
+
+def front(box=None):
+    """Where the robe's front starts: its x and y."""
+    x, y, _, _ = (box or JACKET).front()
+    return x, y
+
+
+def shirt(sheet, colour, dark, rows=11):
+    """A shirt to the belt, the body under it alike, and sleeves to the wrist."""
+    robe(sheet, range(rows), colour)
+    for row in range(12):
+        band(sheet, BODY, row, colour)
+    sleeves(sheet, colour, dark)
+
+
+def coat(sheet, colour, dark, length, buttons=None, open_front=False, cuff=None):
+    """A coat over everything to `length` rows down the robe, closed or open over what is under it."""
+    x, y = front()
+    face(sheet, JACKET.top(), colour)
+    for row in range(length):
+        band(sheet, JACKET, row, colour)
+        if open_front:
+            rect(sheet, x + 3, y + row, x + 4, y + row, dark if row < 1 else CLEAR)
+    band(sheet, JACKET, length - 1, dark)
+    for row in range(12):
+        band(sheet, BODY, row, colour)
+    if not open_front:
+        rect(sheet, x + 3, y + 1, x + 3, y + length - 1, dark)
+    if buttons:
+        for row in range(2, min(length, 11), 3):
+            put(sheet, x + (2 if open_front else 4), y + row, buttons)
+            if open_front:
+                put(sheet, x + 5, y + row, buttons)
+    sleeves(sheet, colour, cuff or dark)
+
+
+def apron(sheet, colour, dark, top, bottom, stains=()):
+    """An apron down the front from `top` to `bottom`, its strings round the back at the belt."""
+    x, y = front()
+    rect(sheet, x + 1, y + top, x + 6, y + bottom, colour)
+    rect(sheet, x + 1, y + bottom, x + 6, y + bottom, dark)
+    band(sheet, JACKET, 11, dark)
+    for dx, dy in stains:
+        put(sheet, x + dx, y + dy, BLOOD)
+
+
+def strap(sheet, colour, dark=None, back=True):
+    """A strap from the right shoulder to the left hip, round the back the other way."""
+    x, y = front()
+    for i in range(8):
+        put(sheet, x + i, y + i, dark if dark and i in (0, 7) else colour)
+    if back:
+        bx, by, _, _ = JACKET.back()
+        for i in range(8):
+            put(sheet, bx + 7 - i, by + i, colour)
+
+
+def at_hip(sheet, pixels):
+    """Something hung at the belt on the right side of the robe: (dx, dy, colour) from the belt's
+    first row, on the side face."""
+    x, y, _, _ = JACKET.strip()
+    for dx, dy, colour in pixels:
+        put(sheet, x + 1 + dx, y + 11 + dy, colour)
+
+
+def flat_cap(sheet, colour, dark, peak=None):
+    """A flat cloth cap with a short peak."""
+    crown(sheet, colour, CAP_ROWS, dark)
+    brim(sheet, peak or dark, peak or dark, 4.0, only_front=True)
+
+
+def kerchief(sheet, colour, dark):
+    """A cloth tied over the head, knotted at the back with the ends hanging."""
+    crown(sheet, colour, CAP_ROWS, dark)
+    bx, by, _, _ = HAT.back()
+    rect(sheet, bx + 3, by + CAP_ROWS - 1, bx + 4, by + CAP_ROWS + 2, dark)
+
+
+def morion(sheet):
+    """The master-at-arms' steel helmet: a round crown with a comb, and a brim."""
+    crown(sheet, STEEL, CAP_ROWS, STEEL_DARK)
+    tx, ty, tw, th = HAT.top()
+    rect(sheet, tx + 3, ty, tx + 4, ty + th - 1, STEEL_DARK)  # the comb, front to back
+    brim(sheet, STEEL, STEEL_DARK, 5.0)
+
+
+def toque(sheet):
+    """The cook's white cap, puffed at the top."""
+    crown(sheet, WHITE, CAP_ROWS, WHITE_SHADE)
+    band(sheet, HAT, 1, WHITE_SHADE)
+
+
+def tricorn(sheet):
+    """The navigator's black cocked hat, gold-edged."""
+    crown(sheet, BLACK, CAP_ROWS)
+    brim(sheet, BLACK, GOLD_DARK, 6.0)
+
+
+def skullcap(sheet, colour, dark):
+    """A close cap to the brows, no brim."""
+    crown(sheet, colour, CAP_ROWS, dark)
+
+
+def broad_hat(sheet, colour, dark):
+    """A broad hat whose brim fills the whole rim plate, wide enough to hide a farmer's straw hat
+    under it."""
+    crown(sheet, colour, CAP_ROWS, dark)
+    band(sheet, HAT, CAP_ROWS - 2, dark)
+    brim(sheet, colour, dark, 8.0)
+
+
+def master_at_arms():
+    """Armourer: a red coat with a steel breastplate over it, a steel helmet, a cutlass at the hip."""
+    sheet = blank()
+    morion(sheet)
+    coat(sheet, COAT_RED, COAT_RED_DARK, 14, cuff=GOLD)
+    x, y = front()
+    rect(sheet, x + 1, y + 1, x + 6, y + 10, STEEL)
+    rect(sheet, x + 1, y + 10, x + 6, y + 10, STEEL_DARK)
+    rect(sheet, x + 3, y + 1, x + 4, y + 9, (196, 200, 206, 255))  # the ridge down the middle
+    belt(sheet, buckle=STEEL)
+    trousers(sheet, NAVY, NAVY_DARK)
+    robe(sheet, range(13, 14), COAT_RED_DARK)
+    at_hip(sheet, [(0, 1, STEEL_DARK), (0, 2, STEEL), (0, 3, STEEL), (0, 4, STEEL), (0, 5, STEEL_DARK), (1, 0, GOLD)])
+    clear_badge(sheet)
+    return sheet
+
+
+def cook():
+    """Butcher: the galley cook, in a white cap and a stained apron over a grey shirt, a cleaver at
+    the belt."""
+    sheet = blank()
+    toque(sheet)
+    shirt(sheet, SLATE, SLATE_DARK)
+    belt(sheet, buckle=STEEL)
+    trousers(sheet, CREAM_DARK, CANVAS_DARK)
+    apron(sheet, WHITE, WHITE_SHADE, 2, 17, stains=((2, 6), (5, 9), (4, 13), (2, 15)))
+    at_hip(sheet, [(0, 1, STEEL), (1, 1, STEEL), (0, 2, STEEL), (1, 2, STEEL_DARK), (0, 3, BROWN)])
+    clear_badge(sheet)
+    return sheet
+
+
+def navigator():
+    """Cartographer: a long blue coat with gold buttons and a black cocked hat; a brass spyglass on
+    a strap. The monocle stays."""
+    sheet = blank()
+    tricorn(sheet)
+    trousers(sheet, CREAM, CREAM_DARK)
+    coat(sheet, NAVY, NAVY_DARK, 18, buttons=GOLD, open_front=True, cuff=GOLD)
+    x, y = front()
+    rect(sheet, x + 3, y + 1, x + 4, y + 10, WHITE)  # the waistcoat between the lapels
+    put(sheet, x + 3, y + 4, GOLD)
+    put(sheet, x + 3, y + 7, GOLD)
+    strap(sheet, LEATHER, LEATHER_DARK)
+    at_hip(sheet, [(0, -2, GOLD), (0, -1, GOLD_DARK), (0, 0, GOLD), (0, 1, GOLD), (0, 2, GOLD_DARK)])
+    clear_badge(sheet)
+    return sheet
+
+
+def surgeon():
+    """Cleric: the ship's surgeon, in black with a white apron and a purple sash, a black cap."""
+    sheet = blank()
+    skullcap(sheet, BLACK, SOOT)
+    coat(sheet, BLACK, SOOT, 17, cuff=WHITE)
+    apron(sheet, WHITE, WHITE_SHADE, 3, 16, stains=((5, 8), (2, 12)))
+    strap(sheet, PURPLE, PURPLE_DARK)
+    trousers(sheet, SOOT, SOOT_DARK)
+    robe(sheet, range(13, 17), BLACK)
+    apron(sheet, WHITE, WHITE_SHADE, 13, 16)
+    clear_badge(sheet)
+    return sheet
+
+
+def steward():
+    """Farmer: the steward, who keeps the ship's stores, in a green waistcoat over a cream shirt and a
+    broad canvas hat; a sack of provisions on the back."""
+    sheet = blank()
+    broad_hat(sheet, STRAW, STRAW_DARK)
+    shirt(sheet, CREAM, CREAM_DARK)
+    x, y = front()
+    for row in range(11):
+        band(sheet, JACKET, row, GREEN)
+        rect(sheet, x + 3, y + row, x + 4, y + row, CREAM if row < 3 else GREEN_DARK)
+    for row in (4, 6, 8):
+        put(sheet, x + 4, y + row, GOLD)
+    belt(sheet)
+    trousers(sheet, BROWN, BROWN_DARK)
+    bx, by, _, _ = JACKET.back()
+    rect(sheet, bx + 1, by + 1, bx + 6, by + 9, CANVAS)
+    rect(sheet, bx + 1, by + 1, bx + 6, by + 1, CANVAS_DARK)
+    put(sheet, bx + 3, by + 2, LEATHER)
+    put(sheet, bx + 4, by + 2, LEATHER)
+    clear_badge(sheet)
+    return sheet
+
+
+def lookout():
+    """Fisherman: the lookout and the hand who fishes over the side, in oilskins and a sou'wester,
+    a brass spyglass at the belt."""
+    sheet = sailor_oilskin()
+    at_hip(sheet, [(0, -2, GOLD), (0, -1, GOLD_DARK), (0, 0, GOLD), (0, 1, GOLD), (0, 2, GOLD_DARK)])
+    return sheet
+
+
+def topman():
+    """Fletcher: the topman, who works the rigging aloft, in the striped shirt with a coil of rope
+    over the shoulder and a red cloth tied over the head."""
+    sheet = sailor_stripes()
+    for x, y in [(x, y) for y in range(0, 18) for x in range(32, 64)]:
+        put(sheet, x, y, CLEAR)  # off with the dixie cup
+    for x, y in [(x, y) for y in range(47, 64) for x in range(30, 47)]:
+        put(sheet, x, y, CLEAR)
+    kerchief(sheet, RED, RED_DARK)
+    strap(sheet, CANVAS, CANVAS_DARK)
+    x, y = front()
+    for i in range(1, 8, 2):
+        put(sheet, x + i, y + i, CANVAS_DARK)  # the lay of the rope
+    clear_badge(sheet)
+    return sheet
+
+
+def bosun():
+    """Leatherworker: the boatswain, in a leather jerkin over a red shirt and a leather cap, the
+    bosun's silver call on a chain at the chest."""
+    sheet = blank()
+    flat_cap(sheet, LEATHER, LEATHER_DARK)
+    shirt(sheet, RED, RED_DARK)
+    x, y = front()
+    for row in range(12):
+        band(sheet, JACKET, row, LEATHER)
+        rect(sheet, x + 3, y + row, x + 4, y + row, RED if row < 2 else LEATHER_DARK)
+    for i in range(4):
+        put(sheet, x + 2 + (i % 2), y + 1 + i, STEEL)  # the chain
+    rect(sheet, x + 3, y + 5, x + 4, y + 5, (220, 224, 230, 255))  # the call
+    belt(sheet, buckle=STEEL)
+    trousers(sheet, SLATE, SLATE_DARK)
+    clear_badge(sheet)
+    return sheet
+
+
+def purser():
+    """Librarian: the purser, who keeps the ship's books, in a dark waistcoat and white shirtsleeves,
+    a gold watch chain, a black cap. The spectacles stay."""
+    sheet = blank()
+    flat_cap(sheet, BLACK, SOOT)
+    shirt(sheet, WHITE, WHITE_SHADE)
+    x, y = front()
+    for row in range(11):
+        band(sheet, JACKET, row, SOOT)
+        rect(sheet, x + 3, y + row, x + 4, y + row, WHITE if row < 3 else SOOT_DARK)
+    for i in range(4):
+        put(sheet, x + 1 + i, y + 6 + (i % 2), GOLD)  # the watch chain
+    trousers(sheet, BLACK, SOOT)
+    robe(sheet, range(11, 13), SOOT_DARK)
+    clear_badge(sheet)
+    return sheet
+
+
+def caulker():
+    """Mason: the caulker, who drives oakum into the seams and pays them with pitch, in a tarred
+    canvas smock and a grey knit cap, a mallet at the belt."""
+    sheet = blank()
+    skullcap(sheet, SLATE, SLATE_DARK)
+    shirt(sheet, CANVAS, CANVAS_DARK, rows=15)
+    band(sheet, JACKET, 14, CANVAS_DARK)
+    x, y, w, _ = JACKET.strip()
+    for i, (dx, dy) in enumerate([(3, 3), (10, 6), (17, 2), (22, 9), (5, 12), (13, 11), (26, 5), (19, 13)]):
+        put(sheet, x + dx, y + dy, TAR)
+        put(sheet, x + dx + 1, y + dy, TAR if i % 2 else CANVAS_DARK)
+    trousers(sheet, SLATE, SLATE_DARK)
+    robe(sheet, range(13, 15), CANVAS)
+    band(sheet, JACKET, 14, CANVAS_DARK)
+    at_hip(sheet, [(0, 3, BROWN), (0, 4, BROWN), (-1, 5, BROWN_DARK), (0, 5, BROWN_DARK), (1, 5, BROWN_DARK)])
+    clear_badge(sheet)
+    return sheet
+
+
+def sailmaker():
+    """Shepherd: the sailmaker, in the cream knit and watch cap, a canvas apron with a sailmaker's
+    palm on the right hand and a needle stuck in the apron."""
+    sheet = sailor_knit()
+    apron(sheet, CANVAS, CANVAS_DARK, 6, 17)
+    x, y = front()
+    put(sheet, x + 5, y + 8, STEEL)
+    put(sheet, x + 5, y + 9, STEEL)
+    fx, fy = front(FOREARMS)
+    rect(sheet, fx, fy, fx + 1, fy + 3, LEATHER)  # the palm
+    clear_badge(sheet)
+    return sheet
+
+
+def carpenter():
+    """Toolsmith: the ship's carpenter, in a leather apron over a cream shirt and a brown cap, a
+    hammer at the belt."""
+    sheet = blank()
+    flat_cap(sheet, BROWN, BROWN_DARK)
+    shirt(sheet, CREAM, CREAM_DARK)
+    trousers(sheet, BROWN, BROWN_DARK)
+    apron(sheet, LEATHER, LEATHER_DARK, 1, 17)
+    x, y = front()
+    rect(sheet, x + 2, y + 4, x + 5, y + 6, LEATHER_DARK)  # the pocket
+    put(sheet, x + 3, y + 3, STEEL)
+    put(sheet, x + 4, y + 3, BROWN)
+    at_hip(sheet, [(0, 1, STEEL), (1, 1, STEEL_DARK), (0, 2, BROWN), (0, 3, BROWN), (0, 4, BROWN_DARK)])
+    clear_badge(sheet)
+    return sheet
+
+
+def gunner():
+    """Weaponsmith: the gunner, in a sooty black jacket and a red cloth over the head, a powder horn
+    on a strap."""
+    sheet = blank()
+    kerchief(sheet, RED, RED_DARK)
+    coat(sheet, SOOT, SOOT_DARK, 12, buttons=STEEL, cuff=RED)
+    strap(sheet, LEATHER, LEATHER_DARK)
+    belt(sheet, buckle=STEEL)
+    trousers(sheet, SLATE, SLATE_DARK)
+    at_hip(sheet, [(0, -3, CREAM), (0, -2, CREAM), (1, -2, CREAM_DARK), (1, -1, CREAM_DARK), (2, -1, BROWN)])
+    clear_badge(sheet)
+    return sheet
+
+
+# By profession, as SeafarerClothes looks them up; the captain whatever their trade.
 VILLAGER_SHEETS = {
-    "sailor_stripes": sailor_stripes,
-    "sailor_oilskin": sailor_oilskin,
-    "sailor_knit": sailor_knit,
     "captain": captain,
+    "sailor": sailor_stripes,  # a hand whose trade has no clothes of its own: none, or another mod's
+    "armorer": master_at_arms,
+    "butcher": cook,
+    "cartographer": navigator,
+    "cleric": surgeon,
+    "farmer": steward,
+    "fisherman": lookout,
+    "fletcher": topman,
+    "leatherworker": bosun,
+    "librarian": purser,
+    "mason": caulker,
+    "shepherd": sailmaker,
+    "toolsmith": carpenter,
+    "weaponsmith": gunner,
 }
 TRADER_SHEETS = {"sea_trader": sea_trader}
 
@@ -442,8 +793,9 @@ def read_png(data):
         elif tag == b"IDAT":
             idat += body
     channels = {2: 3, 3: 1, 6: 4}[ctype]
-    assert depth == 8, "only 8-bit textures"
-    stride, raw, prev, rows, p = width * channels, zlib.decompress(idat), bytearray(width * channels), [], 0
+    assert depth == 8 or ctype == 3, "only 8-bit textures, or palettes of fewer bits"
+    stride = (width * channels * depth + 7) // 8
+    raw, prev, rows, p = zlib.decompress(idat), bytearray(stride), [], 0
     for _ in range(height):
         filt, line = raw[p], bytearray(raw[p + 1:p + 1 + stride])
         p += 1 + stride
@@ -467,7 +819,8 @@ def read_png(data):
             elif ctype == 2:
                 row.append(tuple(line[x * 3:x * 3 + 3]) + (255,))
             else:
-                v = line[x]
+                per = 8 // depth  # palette entries to a byte, the first in the high bits
+                v = (line[x // per] >> (8 - depth * (x % per + 1))) & ((1 << depth) - 1)
                 row.append(tuple(palette[v * 3:v * 3 + 3]) + ((trns[v] if trns and v < len(trns) else 255),))
         rows.append(row)
     return rows
@@ -552,13 +905,19 @@ def main():
         write_png(os.path.join(OUT, name + ".png"), sheet)
     if not PREVIEW:
         return
-    villager = vanilla("villager/villager.png")
-    for layer in ("villager/type/plains.png", "villager/profession/librarian.png",
-                  "villager/profession_level/iron.png"):
-        villager = over(villager, vanilla(layer))
+    def villager(profession):
+        """A plains villager of a profession at the journeyman's iron badge, as vanilla draws it."""
+        base = vanilla("villager/villager.png")
+        for layer in ("villager/type/plains.png", "villager/profession/%s.png" % profession,
+                      "villager/profession_level/iron.png"):
+            base = over(base, vanilla(layer))
+        return base
     trader = vanilla("wandering_trader/wandering_trader.png")
-    pairs = [preview("vanilla_librarian", blank(), villager), preview("vanilla_trader", blank(), trader)]
-    pairs += [preview(n, sheets[n], villager) for n in VILLAGER_SHEETS]
+    pairs = [preview("vanilla_trader", blank(), trader)]
+    # Each in the clothes of its own trade, so a profession's hat or robe showing past them shows
+    # here; the captain over a cartographer, the trade a captain most often has.
+    pairs += [preview(n, sheets[n], villager({"captain": "cartographer", "sailor": "nitwit"}.get(n, n)))
+              for n in VILLAGER_SHEETS]
     pairs += [preview(n, sheets[n], trader) for n in TRADER_SHEETS]
     row = [[CLEAR] * (48 * len(pairs)) for _ in range(36)]
     for i, pair in enumerate(pairs):

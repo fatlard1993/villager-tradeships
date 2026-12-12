@@ -1,8 +1,10 @@
 package justfatlard.villager_tradeships.ship;
 
+import justfatlard.villager_tradeships.integration.SeafarerClothes;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
@@ -19,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -64,6 +67,28 @@ class CrewTest {
 				assertTrue(aboard >= entry.getValue(), type.id + " seed " + seed + ": " + entry.getValue() + " "
 					+ entry.getKey().identifier().getPath() + " aboard and " + aboard + " " + bench.getBlock() + " for them");
 			}
+		}
+	}
+
+	/**
+	 * Every trade that signs on wears clothes of its own, and the sheet for them is in the jar: a
+	 * profession added to the pool without one would go to sea as a plain sailor, or as nothing.
+	 */
+	@ParameterizedTest
+	@EnumSource(ShipType.class)
+	void everyTradeAboardHasItsOwnClothes(ShipType type) {
+		Set<ResourceKey<VillagerProfession>> trades = new HashSet<>();
+		for (long seed = 0; seed < SEEDS; seed++) {
+			for (Blueprint.Crew hand : Shipwright.draw(type, seed).crew()) {
+				if (hand.hand() != Blueprint.Hand.TRADER) trades.add(hand.profession());
+			}
+		}
+		for (ResourceKey<VillagerProfession> trade : trades) {
+			String name = trade.identifier().getPath();
+			assertTrue(SeafarerClothes.ownClothes(trade), name + " signs on with no clothes of its own");
+			Identifier sheet = SeafarerClothes.sheet(trade);
+			String path = "/assets/" + sheet.getNamespace() + "/" + sheet.getPath();
+			assertNotNull(CrewTest.class.getResource(path), name + "'s clothes are not in the jar at " + path);
 		}
 	}
 

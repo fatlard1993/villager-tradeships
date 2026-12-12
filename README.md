@@ -84,7 +84,25 @@ Every ship fits the helm it carries with a twentieth of the helm's capacity to s
 
 ## What they wear
 
-With [Pandorical](https://github.com/fatlard1993/pandorical) on the server and on your client, the company dresses for the sea. The sailors go in one of three rigs: a white sailor's cap with a navy and white striped shirt and a red neckerchief; a yellow sou'wester and oilskins; or a red knitted watch cap and a cream cable-knit jumper. The captain wears a peaked cap with a gold badge and a navy reefer jacket with gold buttons and epaulettes. The wandering traders aboard wear a broad felt hat and a long teal sea coat edged in gold over their own robes, a satchel strap across the chest. Each one always wears the same outfit.
+With [Pandorical](https://github.com/fatlard1993/pandorical) on the server and on your client, the company dresses for the sea, each hand for the place its trade fills aboard, so you can tell at a glance who does what:
+
+| Trade | Aboard as | Wears |
+|---|---|---|
+| Armorer | Master-at-arms | A steel helmet, a steel breastplate over a red coat, a cutlass at the hip |
+| Butcher | Cook | A white cook's cap and a stained apron over a grey shirt, a cleaver at the belt |
+| Cartographer | Navigator | A black cocked hat and a long blue coat with gold buttons, a brass spyglass on a strap |
+| Cleric | Surgeon | A black cap and coat, a white apron and a purple sash |
+| Farmer | Steward, who keeps the stores | A broad straw hat, a green waistcoat over a cream shirt, a sack of provisions on the back |
+| Fisherman | Lookout | A yellow sou'wester and oilskins, a spyglass at the belt |
+| Fletcher | Topman, who works the rigging | A red cloth over the head, a navy and white striped shirt, a coil of rope over the shoulder |
+| Leatherworker | Bosun | A leather cap and jerkin over a red shirt, the bosun's silver call on a chain |
+| Librarian | Purser, who keeps the books | A black cap, a dark waistcoat and white shirtsleeves, a gold watch chain |
+| Mason | Caulker | A grey knit cap and a tar-spattered canvas smock, a mallet at the belt |
+| Shepherd | Sailmaker | A red watch cap, a cream cable-knit jumper, a canvas apron and a sailmaker's palm |
+| Toolsmith | Carpenter | A brown cap and a leather apron over a cream shirt, a hammer at the belt |
+| Weaponsmith | Gunner | A red cloth over the head, a sooty black jacket, a powder horn on a strap |
+
+The captain, whatever their trade, wears a peaked cap with a gold badge and a navy reefer jacket with gold buttons and epaulettes. The wandering traders aboard wear a broad felt hat and a long teal sea coat edged in gold over their own robes, a satchel strap across the chest.
 
 The clothes are drawn over the villagers' own textures and their professions' robes, so the badge on the belly still shows each villager's level. A cartographer keeps its monocle and a librarian its spectacles. Without Pandorical, on either side, they are plain villagers in their professions' robes.
 
