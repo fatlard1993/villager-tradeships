@@ -150,8 +150,18 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	// Silent: OpenAL's null device, the same as gametest.gradle gives the rest of the suite.
 	environment("ALSOFT_DRIVERS", "null")
 	systemProperty("pandorical.pictures", project.hasProperty("pictures"))
-	// Full size only for pictures: software rendering draws the small default window far faster.
-	if (project.hasProperty("pictures")) args("--width", "1920", "--height", "1080")
+	if (project.hasProperty("pictures")) {
+		// Full size only for pictures: software rendering draws the small default window far faster.
+		args("--width", "1920", "--height", "1080")
+		// And Pandorical loaded, which an ordinary run leaves out to prove the mod stands without it:
+		// the pictures are of the crew in their sea clothes, which only Pandorical draws. Without
+		// this the showcase photographed plain villagers and nothing said so.
+		def pandoricalVersion = new Properties().with {
+			file("../pandorical/gradle.properties").withInputStream { load(it) }
+			getProperty("mod_version")?.trim()
+		}
+		systemProperty("fabric.addMods", file("../pandorical/build/libs/pandorical-${pandoricalVersion}.jar").absolutePath)
+	}
 }
 
 // src/gametest: the game tests, and the showcase pictures for the readme and the mod page (with
