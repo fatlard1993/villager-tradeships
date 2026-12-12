@@ -3,6 +3,9 @@
     "Villagers have put to sea. Out on open water there are trading ships now, crewed by villagers who already know their trade, with a wandering trader or two aboard."
   ],
   "versions": {
+    "1.0.2": [
+      "Screenshots of the ships and their crews, and the showcase test that takes them."
+    ],
     "1.0.1": [
       "Wandering traders put to sea on their own too, one or two to a small gaff-rigged sloop with a chest of trade goods and nobody else aboard.",
       "With Village Quests each villager ship is a company of its own: it goes by the ship's name, keeps its own standing with you, and asks for ship's work like bread, canvas, rope and a spyglass, never building plots or lamp posts; its captain carries the title, knows the nearest port, brings news, and shows trusted players the charts to the nearest wreck.",
