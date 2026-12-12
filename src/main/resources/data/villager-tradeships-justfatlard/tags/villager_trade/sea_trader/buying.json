@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:wandering_trader/water_bottle_emerald",
+    "minecraft:wandering_trader/water_bucket_emerald",
+    "villager-tradeships-justfatlard:sea_trader/bread_emerald",
+    "villager-tradeships-justfatlard:sea_trader/cooked_cod_emerald",
+    "villager-tradeships-justfatlard:sea_trader/cooked_salmon_emerald",
+    "villager-tradeships-justfatlard:sea_trader/string_emerald",
+    "villager-tradeships-justfatlard:sea_trader/paper_emerald"
+  ]
+}

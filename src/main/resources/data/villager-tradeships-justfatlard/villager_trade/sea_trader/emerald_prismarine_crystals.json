@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:prismarine_crystals",
+    "count": 6
+  },
+  "max_uses": 6,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  }
+}

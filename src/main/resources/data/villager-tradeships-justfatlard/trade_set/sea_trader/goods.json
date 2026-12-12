@@ -1,0 +1,5 @@
+{
+  "amount": 5,
+  "random_sequence": "villager-tradeships-justfatlard:trade_set/sea_trader/goods",
+  "trades": "#villager-tradeships-justfatlard:sea_trader/goods"
+}

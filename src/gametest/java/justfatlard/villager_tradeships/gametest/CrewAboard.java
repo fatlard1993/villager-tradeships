@@ -16,6 +16,9 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Rotation;
@@ -24,11 +27,12 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  * A carrack put to sea through the piece worldgen uses, and its company checked as a player finds it:
  * every villager at its drawn level with the trades of every level up to it, and the wandering traders
- * staying for good.
+ * staying for good, with sea stock to sell.
  *
  * <p>Only at the full test level ({@code -Ptest.level=full}): it builds a sea and a ship, which a smoke
  * run has no time for.
@@ -145,7 +149,32 @@ public final class CrewAboard implements FabricClientGameTest {
 			if (trader.getDespawnDelay() != 0) return "a trader aboard will leave in " + trader.getDespawnDelay() + " ticks";
 			if (!trader.isPersistenceRequired()) return "a trader aboard is not persistent";
 			if (trader.getOffers().isEmpty()) return "a trader aboard has nothing to sell";
+			String stock = seaStock(trader.getOffers());
+			if (!stock.isEmpty()) return "a trader aboard " + stock;
 		}
+		return "";
+	}
+
+	/**
+	 * What a ship's trader sells is the sea's: every offer one of the sea stock's, at least the two it
+	 * buys and the five goods, and none of the dyes, flowers and seeds a trader ashore carries.
+	 */
+	private static String seaStock(MerchantOffers offers) {
+		Set<Item> sea = Set.of(Items.TROPICAL_FISH_BUCKET, Items.PUFFERFISH_BUCKET, Items.SALMON_BUCKET,
+			Items.SEA_PICKLE, Items.NAUTILUS_SHELL, Items.KELP, Items.BRAIN_CORAL_BLOCK, Items.BUBBLE_CORAL_BLOCK,
+			Items.FIRE_CORAL_BLOCK, Items.HORN_CORAL_BLOCK, Items.TUBE_CORAL_BLOCK, Items.MANGROVE_PROPAGULE,
+			Items.JUNGLE_SAPLING, Items.ACACIA_SAPLING, Items.CHERRY_SAPLING, Items.PRISMARINE_SHARD,
+			Items.PRISMARINE_CRYSTALS, Items.SPONGE, Items.GLOW_INK_SAC, Items.COCOA_BEANS, Items.SPYGLASS,
+			Items.TURTLE_SCUTE, Items.FILLED_MAP, Items.BURIED_TREASURE_MAP, Items.HEART_OF_THE_SEA, Items.TURTLE_EGG);
+		int buying = 0;
+		int selling = 0;
+		for (MerchantOffer offer : offers) {
+			Item result = offer.getResult().getItem();
+			if (result == Items.EMERALD) buying++;
+			else if (sea.contains(result)) selling++;
+			else return "sells " + result + ", which is not sea stock";
+		}
+		if (buying != 2 || selling < 5) return "buys " + buying + " things and sells " + selling + ", not 2 and at least 5";
 		return "";
 	}
 }

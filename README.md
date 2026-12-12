@@ -33,6 +33,8 @@ Every villager aboard comes with a profession and a level already, drawn with th
 
 **Wandering traders** sail on every ship, and stay: the despawn timer a wandering trader normally keeps is never started, so the trader you found aboard is there when you come back.
 
+**They carry sea stock.** A wandering trader you meet aboard sells what the sea gives and what can only be had overseas, not the dyes and flowers of one walking the roads: coral blocks, sea pickles, nautilus shells, prismarine, sponges, glow ink, buckets of fish, cocoa beans, turtle scutes, a spyglass, and saplings from far-off shores. Each also has one rare piece: a Wreck Chart to the nearest shipwreck, a buried treasure map, turtle eggs, or now and then a Heart of the Sea. They buy fresh water and what a ship runs short of: bread, cooked fish, string and paper.
+
 Midships on the cog, caravel and carrack stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
 
 ## The ship's company

@@ -1,0 +1,26 @@
+{
+  "values": [
+    "minecraft:wandering_trader/emerald_fish_bucket",
+    "minecraft:wandering_trader/emerald_pufferfish_bucket",
+    "minecraft:wandering_trader/emerald_sea_pickle",
+    "minecraft:wandering_trader/emerald_nautilus_shell",
+    "minecraft:wandering_trader/emerald_kelp",
+    "minecraft:wandering_trader/emerald_brain_coral_block",
+    "minecraft:wandering_trader/emerald_bubble_coral_block",
+    "minecraft:wandering_trader/emerald_fire_coral_block",
+    "minecraft:wandering_trader/emerald_horn_coral_block",
+    "minecraft:wandering_trader/emerald_tube_coral_block",
+    "minecraft:wandering_trader/emerald_mangrove_propagule",
+    "minecraft:wandering_trader/emerald_jungle_sapling",
+    "minecraft:wandering_trader/emerald_acacia_sapling",
+    "minecraft:wandering_trader/emerald_cherry_sapling",
+    "villager-tradeships-justfatlard:sea_trader/emerald_salmon_bucket",
+    "villager-tradeships-justfatlard:sea_trader/emerald_prismarine_shard",
+    "villager-tradeships-justfatlard:sea_trader/emerald_prismarine_crystals",
+    "villager-tradeships-justfatlard:sea_trader/emerald_sponge",
+    "villager-tradeships-justfatlard:sea_trader/emerald_glow_ink_sac",
+    "villager-tradeships-justfatlard:sea_trader/emerald_cocoa_beans",
+    "villager-tradeships-justfatlard:sea_trader/emerald_spyglass",
+    "villager-tradeships-justfatlard:sea_trader/emerald_turtle_scute"
+  ]
+}
