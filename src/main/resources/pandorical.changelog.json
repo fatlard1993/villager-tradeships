@@ -3,6 +3,11 @@
     "Villagers have put to sea. Out on open water there are trading ships now, crewed by villagers who already know their trade, with a wandering trader or two aboard."
   ],
   "versions": {
+    "1.0.1": [
+      "Wandering traders put to sea on their own too, one or two to a small gaff-rigged sloop with a chest of trade goods and nobody else aboard.",
+      "With Village Quests each villager ship is a company of its own: it goes by the ship's name, keeps its own standing with you, and asks for ship's work like bread, canvas, rope and a spyglass, never building plots or lamp posts; its captain carries the title, knows the nearest port, brings news, and shows trusted players the charts to the nearest wreck.",
+      "A carrack's lookout can walk to his barrel in the crow's nest and so restocks: the main topsail hangs a block higher, clear of his head."
+    ],
     "1.0.0": [
       "Villager trading ships on the open sea: a cog, a caravel and a carrack, each crewed by villagers who come aboard already a few levels into their trade, with every level's trades to show for it, their workstations on deck and the ship's bell amidships.",
       "Wandering traders sail aboard every one, and never leave.",
