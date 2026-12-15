@@ -14,10 +14,10 @@ Out on open water there are trading ships now: whole, afloat, and crewed by vill
 
 | | Size | Rig | Aboard | Company |
 |---|---|---|---|---|
-| **Sloop** | 11 × 5 | One gaff sail and a jib | A chest of trade goods and a barrel of stores on deck | 1 or 2 wandering traders, nobody else |
-| **Cog** | 14 × 7 | One square sail | A small stern cabin with the ship's papers and stores, cargo in the hold | 2 villagers, 1 or 2 wandering traders |
-| **Caravel** | 22 × 9 | Two fore-and-aft sails and a jib | A captain's cabin with the chart table, a bunk and the captain's chest; cargo in the hold | 3 villagers and a captain, 1 or 2 wandering traders |
-| **Carrack** | 30 × 11 | Three masts: two square-rigged, a gaff sail on the mizzen, a crow's nest | A forecastle and a two-storey stern castle; a tween deck stacked with cargo amidships and a hold under it | 5 villagers, a captain, a fisherman lookout in the nest, 2 or 3 wandering traders |
+| **Sloop** | 11 by 5 | One gaff sail and a jib | A chest of trade goods and a barrel of stores on deck | 1 or 2 wandering traders, nobody else |
+| **Cog** | 14 by 7 | One square sail | A small stern cabin with the ship's papers and stores, cargo in the hold | 2 villagers, 1 or 2 wandering traders |
+| **Caravel** | 22 by 9 | Two fore-and-aft sails and a jib | A captain's cabin with the chart table, a bunk and the captain's chest; cargo in the hold | 3 villagers and a captain, 1 or 2 wandering traders |
+| **Carrack** | 30 by 11 | Three masts: two square-rigged, a gaff sail on the mizzen, a crow's nest | A forecastle and a two-storey stern castle; a tween deck stacked with cargo amidships and a hold under it | 5 villagers, a captain, a fisherman lookout in the nest, 2 or 3 wandering traders |
 
 The sloop is the wandering traders' own boat, out on the water without a village behind it. The other three belong to villager trading houses.
 
@@ -37,7 +37,7 @@ Every villager aboard comes with a profession and a level already, drawn with th
 
 Midships on the cog, caravel and carrack stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
 
-## The ship's company
+## With Village Quests
 
 With [Village Quests](https://github.com/fatlard1993/village-quests) on the server, each villager ship is a company of its own, not a village. It goes by its own name, like *the Gull's Wake* or *the Patient Heron*, and its standing with you is earned separately from any village on land.
 
@@ -50,13 +50,7 @@ Sneak and right-click any of them to trade as usual. The sloop has no bell and n
 
 Out at sea. A ship only goes where it would actually float: the water has to be deep enough under the whole hull to clear the keel, and open for a dozen blocks around it, so you will not find one wedged against a beach or moored in a pond. A spot too tight for a carrack gets something smaller instead. Frozen oceans are left alone; any other ocean will do, and a river if it is ever wide enough.
 
-They are a little more common than pirate ships, roughly one to every 380 blocks of open ocean, and never right beside an ocean monument. Lanterns on the rails and the castles light them after dark. To go straight to one:
-
-```
-/locate structure #villager-tradeships-justfatlard:tradeship
-```
-
-or name a particular kind, e.g. `villager-tradeships-justfatlard:carrack`.
+They are a little more common than pirate ships, roughly one to every 380 blocks of open ocean, and never right beside an ocean monument. Lanterns on the rails and the castles light them after dark.
 
 ## Going aboard
 
@@ -82,7 +76,7 @@ Setting foot on a ship earns **Permission to Come Aboard**.
 
 With [big-boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel, rated for exactly that ship: Tonnage I on a sloop or a cog, Tonnage II on a caravel, Tonnage III on a carrack. Throw a christening bottle at her and she is yours to sail, company and all.
 
-Every ship fits the helm it carries with a twentieth of the helm's capacity to spare, and every block of it is joined to the rest, so nothing is left hanging in the air where she used to be. Without big-boats the wheel is simply empty.
+Without big-boats the wheel is simply empty.
 
 ## What they wear
 
@@ -108,7 +102,17 @@ The captain, whatever their trade, wears a peaked cap with a gold badge and a na
 
 The clothes are drawn over the villagers' own textures and their professions' robes, so the badge on the belly still shows each villager's level. A cartographer keeps its monocle and a librarian its spectacles. Without Pandorical, on either side, they are plain villagers in their professions' robes.
 
-## Changing it
+## For server owners
+
+### Finding one with a command
+
+```
+/locate structure #villager-tradeships-justfatlard:tradeship
+```
+
+or name a particular kind, e.g. `villager-tradeships-justfatlard:carrack`.
+
+### Changing it
 
 Everything about where ships go and what is on them is datapack data under `data/villager-tradeships-justfatlard/`, and can be overridden by a datapack of your own:
 
@@ -117,14 +121,14 @@ Everything about where ships go and what is on them is datapack data under `data
 - `loot_table/chests/`: the three chests.
 - `worldgen/structure/<ship>.json`: the `spawn_overrides` there keeps monsters from spawning on deck at night.
 
-## Installing
+### Installing
 
 Server-side. The ships are built entirely from vanilla blocks and mobs, so players connect with an unmodified client and see everything. Pandorical is optional: with it on the server and on a player's client, that player sees the company in sea clothes; everyone else sees plain villagers. Singleplayer works too. It targets the Minecraft, Fabric Loader and Fabric API versions declared in this mod's `gradle.properties`.
 
-## Development
+### Development
 
 Building, the tests and how a ship is drawn are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
