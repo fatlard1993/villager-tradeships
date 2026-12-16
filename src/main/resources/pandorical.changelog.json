@@ -4,6 +4,9 @@
   ],
   "group": "The world",
   "versions": {
+    "1.1.3": [
+      "The first time you find a kind of tradeship it is named, as Trading Cog or Trading Carrack, where it gave its id."
+    ],
     "1.1.1": [
       "Wandering traders aboard carry sea stock: coral, prismarine, sponges, glow ink, buckets of fish and saplings from far-off shores, with one rare piece among it such as a wreck chart, a treasure map or a heart of the sea, and they buy fresh water and what a ship runs short of."
     ],
