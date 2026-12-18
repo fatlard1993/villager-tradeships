@@ -6,9 +6,7 @@ Villagers have put to sea.
 
 Out on open water there are trading ships now: whole, afloat, and crewed by villagers who already know their trade. They are built the way [Pillager Pirates](https://github.com/fatlard1993/pillager-pirates)' ships are, two woods, flared hulls, log masts, a raised stern with a cabin in it, but these fly a trading house's colours, carry cargo instead of plunder, and are glad to see you.
 
-![A carrack afloat: three masts, square sails banded in her house's colour, flags at every masthead, her lookout in the crow's nest](screenshots/carrack.png)
-![A caravel, a cog and a sloop at sea together, each flying its own house's colours](screenshots/fleet.png)
-![The carrack's main deck: seafaring villagers and wandering traders about the ship's bell](screenshots/crew.png)
+![A carrack afloat: three masts, square sails banded in her house's colour, flags at every masthead, her lookout in the crow's nest](screenshots/carrack.jpg)
 
 ## The ships
 
@@ -23,6 +21,8 @@ The sloop is the wandering traders' own boat, out on the water without a village
 
 Every ship is drawn from its own seed, so no two are quite alike: the hull and deck woods are paired from the oak, spruce and birch villages build with; the sails are white, now and then yellow, with a band in the house's colour; and every masthead and the stern fly the house flag, a lozenge in a border on a green, blue, cyan, red, purple or orange field.
 
+![A caravel, a cog and a sloop at sea together, each flying its own house's colours](screenshots/fleet.jpg)
+
 ## The company
 
 Every villager aboard comes with a profession and a level already, drawn with the ship: mostly apprentices and journeymen, a few experts and masters, and the captain always an expert or a master. Fishermen and cartographers sign on most often; nitwits stay ashore. Sailors come from every village there is, so a ship's crew is a mix of plains, desert, jungle, savanna, snow, swamp and taiga villagers.
@@ -36,6 +36,8 @@ Every villager aboard comes with a profession and a level already, drawn with th
 **They carry sea stock.** A wandering trader you meet aboard sells what the sea gives and what can only be had overseas, not the dyes and flowers of one walking the roads: coral blocks, sea pickles, nautilus shells, prismarine, sponges, glow ink, buckets of fish, cocoa beans, turtle scutes, a spyglass, and saplings from far-off shores. Each also has one rare piece: a Wreck Chart to the nearest shipwreck, a buried treasure map, turtle eggs, or now and then a Heart of the Sea. They buy fresh water and what a ship runs short of: bread, cooked fish, string and paper.
 
 Midships on the cog, caravel and carrack stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
+
+![The carrack's main deck: seafaring villagers and wandering traders about the ship's bell](screenshots/crew.jpg)
 
 ## With Village Quests
 
