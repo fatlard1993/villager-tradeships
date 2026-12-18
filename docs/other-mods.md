@@ -1,0 +1,16 @@
+# With other mods
+
+## With Village Quests
+
+With [Village Quests](https://github.com/fatlard1993/village-quests) on the server, each villager ship is a company of its own, not a village. It goes by its own name, like *the Gull's Wake* or *the Patient Heron*, and its standing with you is earned separately from any village on land.
+
+- **The work is a ship's work.** The crew asks for what wears out, runs out or goes over the side at sea: bread when the biscuit's gone green, wool to patch a split sail, string for chafed lines, dried kelp to stop leaking seams. Each trade has its own needs too. A cartographer wants a spyglass, a cleric wants apples for the crew's gums, a fisherman wants to see a tropical fish alive in a bucket. They never ask for anything a ship can't use: no building plots, lamp posts, flags or village defences.
+- **The captain is Captain.** The captain's name is the one the village pool gave them, with the title in front, so "Captain Odile". As well as the usual conversation, the captain will tell you the nearest port and how far it is, and pass on news from other ports. Once the company trusts you, the captain will show you their charts and point you to the nearest wreck.
+
+Sneak and right-click any of them to trade as usual. The sloop has no bell and no villagers, so Village Quests leaves it alone.
+
+## Sailing one home
+
+With [Big Boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel, rated for exactly that ship: Tonnage I on a sloop or a cog, Tonnage II on a caravel, Tonnage III on a carrack. Throw a christening bottle at her and she is yours to sail, company and all.
+
+Without Big Boats the wheel is simply empty.
