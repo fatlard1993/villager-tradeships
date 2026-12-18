@@ -1,5 +1,7 @@
 # Villager Tradeships
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/villager-tradeships"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Villagers have put to sea.
 
 Out on open water there are trading ships now: whole, afloat, and crewed by villagers who already know their trade. They are built the way [Pillager Pirates](https://github.com/fatlard1993/pillager-pirates)' ships are, two woods, flared hulls, log masts, a raised stern with a cabin in it, but these fly a trading house's colours, carry cargo instead of plunder, and are glad to see you.
