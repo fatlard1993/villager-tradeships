@@ -16,4 +16,6 @@ Every ship has a boarding ladder up each side amidships, with a gate in the rail
 
 The hull is watertight until you make it otherwise. Break a plank below the waterline and the sea comes in.
 
+With [Pandorical](https://github.com/fatlard1993/pandorical) on the server and its richer ambience turned on in your game, a ship sounds like one while you are aboard or alongside: her hull creaks, more as the wind gusts, and out in the open the wind fills her sails.
+
 Setting foot on a ship earns **Permission to Come Aboard**.
