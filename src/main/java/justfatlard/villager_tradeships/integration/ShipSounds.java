@@ -8,7 +8,10 @@ import justfatlard.villager_tradeships.VillagerTradeships;
 import justfatlard.villager_tradeships.worldgen.ShipStructureRegistration;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * Tells a player's richer ambience when they are aboard or alongside a trading ship, as
@@ -31,17 +34,7 @@ public final class ShipSounds {
 	}
 
 	private static void tell(ServerPlayer player) {
-		boolean aboard = false;
-		var structures = player.level().structureManager();
-		for (var structure : structures.getAllStructuresAt(player.blockPosition()).keySet()) {
-			if (structure.type() != ShipStructureRegistration.TRADESHIP) continue;
-			// Null where the chunk only refers to a ship whose start is elsewhere and not inside it.
-			var start = structures.getStructureAt(player.blockPosition(), structure);
-			if (start != null && !start.getPieces().isEmpty()) {
-				aboard = true;
-				break;
-			}
-		}
+		boolean aboard = aboard(player.level(), player.blockPosition());
 		if (told.getOrDefault(player.getUUID(), false) == aboard) return;
 		told.put(player.getUUID(), aboard);
 		try {
@@ -49,5 +42,31 @@ public final class ShipSounds {
 		} catch (LinkageError olderPandorical) {
 			// A Pandorical from before ambience values: nothing to tell.
 		}
+	}
+
+	public static boolean aboard(ServerLevel level, BlockPos pos) {
+		boolean aboard = false;
+		var structures = level.structureManager();
+		for (var structure : structures.getAllStructuresAt(pos).keySet()) {
+			if (structure.type() != ShipStructureRegistration.TRADESHIP) continue;
+			// Null where the chunk only refers to a ship whose start is elsewhere and not inside it.
+			var start = structures.getStructureAt(pos, structure);
+			// The world keeps a ship's structure where she was built after Big Boats sails her off; heard only while her hull stands there.
+			if (start != null && !start.getPieces().isEmpty() && stands(level, start.getBoundingBox())) {
+				aboard = true;
+				break;
+			}
+		}
+		return aboard;
+	}
+
+	/** Something of the hull down the middle of her footprint: not open air or water. */
+	private static boolean stands(ServerLevel level, BoundingBox box) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(box.getCenter().getX(), 0, box.getCenter().getZ());
+		for (int y = box.maxY(); y >= box.minY(); y--) {
+			var state = level.getBlockState(pos.setY(y));
+			if (!state.isAir() && state.getFluidState().isEmpty()) return true;
+		}
+		return false;
 	}
 }
