@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "villager-tradeships-justfatlard:sky_trader/emerald_wind_charge",
+      "required": false
+    },
+    {
+      "id": "villager-tradeships-justfatlard:sky_trader/emerald_breeze_rod",
+      "required": false
+    },
+    {
+      "id": "villager-tradeships-justfatlard:sky_trader/emerald_phantom_membrane",
+      "required": false
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package justfatlard.villager_tradeships.worldgen;
 
 import justfatlard.villager_tradeships.VillagerTradeships;
 import justfatlard.villager_tradeships.integration.BigBoatsHelm;
+import justfatlard.villager_tradeships.ship.Berth;
 import justfatlard.villager_tradeships.ship.Blueprint;
 import justfatlard.villager_tradeships.ship.Crew;
 import justfatlard.villager_tradeships.ship.ShipType;
@@ -51,6 +52,7 @@ import java.util.Map;
 public class TradeshipPiece extends StructurePiece {
 
 	private static final String TAG_SHIP = "Ship";
+	private static final String TAG_BERTH = "Berth";
 	private static final String TAG_SEED = "Seed";
 	private static final String TAG_HEADING = "Heading";
 	private static final String TAG_X = "OriginX";
@@ -58,6 +60,7 @@ public class TradeshipPiece extends StructurePiece {
 	private static final String TAG_Z = "OriginZ";
 
 	private final ShipType ship;
+	private final Berth berth;
 	private final BlockPos origin;
 	private final Rotation heading;
 	private final long seed;
@@ -69,9 +72,14 @@ public class TradeshipPiece extends StructurePiece {
 		return seed;
 	}
 
-	public TradeshipPiece(ShipType ship, BlockPos origin, Rotation heading, long seed, Blueprint plan) {
+	public Berth berth() {
+		return berth;
+	}
+
+	public TradeshipPiece(ShipType ship, Berth berth, BlockPos origin, Rotation heading, long seed, Blueprint plan) {
 		super(ShipStructureRegistration.TRADESHIP_PIECE, 0, bounds(ship, origin, heading, plan));
 		this.ship = ship;
+		this.berth = berth;
 		this.origin = origin;
 		this.heading = heading;
 		this.seed = seed;
@@ -81,6 +89,7 @@ public class TradeshipPiece extends StructurePiece {
 	public TradeshipPiece(CompoundTag tag) {
 		super(ShipStructureRegistration.TRADESHIP_PIECE, tag);
 		this.ship = ShipType.byId(tag.getStringOr(TAG_SHIP, ShipType.COG.id));
+		this.berth = Berth.byId(tag.getStringOr(TAG_BERTH, Berth.SEA.id));
 		this.seed = tag.getLongOr(TAG_SEED, 0L);
 		this.heading = Rotation.values()[Math.floorMod(tag.getIntOr(TAG_HEADING, 0), 4)];
 		this.origin = new BlockPos(
@@ -108,6 +117,7 @@ public class TradeshipPiece extends StructurePiece {
 	@Override
 	protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
 		tag.putString(TAG_SHIP, ship.id);
+		tag.putString(TAG_BERTH, berth.id);
 		tag.putLong(TAG_SEED, seed);
 		tag.putInt(TAG_HEADING, heading.ordinal());
 		tag.putInt(TAG_X, origin.getX());
@@ -120,13 +130,14 @@ public class TradeshipPiece extends StructurePiece {
 			RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
 		try {
 			Blueprint blueprint = plan();
+			placeCloud(level, blueprint, chunkBox);
 			placeBlocks(level, blueprint, chunkBox);
 			fillContainers(level, blueprint, chunkBox);
 			raiseBanners(level, blueprint, chunkBox);
 			placeHelm(level, blueprint, chunkBox);
 			for (Blueprint.Crew hand : blueprint.crew()) {
 				BlockPos at = toWorld(hand.pos());
-				if (chunkBox.isInside(at)) Crew.spawn(level, at, hand, random, seed);
+				if (chunkBox.isInside(at)) Crew.spawn(level, at, hand, random, seed, berth);
 			}
 		} catch (Exception e) {
 			// One bad chunk of a ship beats aborting the chunk's whole decoration pass.
@@ -137,7 +148,7 @@ public class TradeshipPiece extends StructurePiece {
 	private Blueprint plan() {
 		Blueprint cached = plan;
 		if (cached == null) {
-			cached = Shipwright.draw(ship, seed);
+			cached = Shipwright.draw(ship, berth, seed);
 			plan = cached;
 		}
 		return cached;
@@ -145,6 +156,15 @@ public class TradeshipPiece extends StructurePiece {
 
 	private BlockPos toWorld(BlockPos local) {
 		return toWorld(origin, heading, ship, local);
+	}
+
+	private void placeCloud(WorldGenLevel level, Blueprint blueprint, BoundingBox chunkBox) {
+		BlockState cloud = CloudLayer.cloud();
+		if (cloud == null) return;
+		for (BlockPos pos : blueprint.cloud()) {
+			BlockPos at = toWorld(pos);
+			if (chunkBox.isInside(at)) level.setBlock(at, cloud, Block.UPDATE_CLIENTS);
+		}
 	}
 
 	private void placeBlocks(WorldGenLevel level, Blueprint blueprint, BoundingBox chunkBox) {
@@ -181,7 +201,7 @@ public class TradeshipPiece extends StructurePiece {
 		if (blueprint.helm() == null || !FabricLoader.getInstance().isModLoaded("big-boats-justfatlard")) return;
 		BlockPos at = toWorld(blueprint.helm());
 		if (!chunkBox.isInside(at)) return;
-		BigBoatsHelm.place(level, at, heading.rotate(blueprint.helmFacing()), ship.tonnage);
+		BigBoatsHelm.place(level, at, heading.rotate(blueprint.helmFacing()), ship.tonnage, berth == Berth.SKY);
 	}
 
 	/**

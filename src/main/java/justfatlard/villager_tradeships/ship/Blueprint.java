@@ -46,6 +46,7 @@ public final class Blueprint {
 	private final List<Container> containers = new ArrayList<>();
 	private final List<BlockPos> banners = new ArrayList<>();
 	private final List<Crew> crew = new ArrayList<>();
+	private final List<BlockPos> cloud = new ArrayList<>();
 	private BlockPos helm;
 	private Direction helmFacing = Direction.NORTH;
 	private Colours colours = new Colours(DyeColor.GREEN, DyeColor.WHITE);
@@ -80,6 +81,18 @@ public final class Blueprint {
 
 	public void crew(BlockPos pos, Hand hand, ResourceKey<VillagerProfession> profession, int level) {
 		crew.add(new Crew(pos.immutable(), hand, profession, level));
+	}
+
+	/**
+	 * A block of the cloud a skyship lies in. Kept apart from the ship's blocks because it is not hers,
+	 * and, like the helm, because only the piece knows the block another mod makes it of.
+	 */
+	public void cloud(BlockPos pos) {
+		cloud.add(pos.immutable());
+	}
+
+	public List<BlockPos> cloud() {
+		return cloud;
 	}
 
 	public void colours(Colours colours) {
@@ -124,6 +137,8 @@ public final class Blueprint {
 	}
 
 	public BoundingBox bounds() {
-		return BoundingBox.encapsulatingPositions(blocks.keySet()).orElseThrow();
+		List<BlockPos> all = new ArrayList<>(blocks.keySet());
+		all.addAll(cloud);
+		return BoundingBox.encapsulatingPositions(all).orElseThrow();
 	}
 }

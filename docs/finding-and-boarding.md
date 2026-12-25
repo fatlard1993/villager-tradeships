@@ -19,3 +19,15 @@ The hull is watertight until you make it otherwise. Break a plank below the wate
 With [Pandorical](https://github.com/fatlard1993/pandorical) on the server and its richer ambience turned on in your game, a ship sounds like one while you are aboard or alongside: her hull creaks, more as the wind gusts, and out in the open the wind fills her sails.
 
 Setting foot on a ship earns **Permission to Come Aboard**.
+
+## One in the sky
+
+With [Cloud Kingdoms](https://github.com/fatlard1993/cloud-kingdoms) installed, look up: a dark keel hanging out of a white patch is a skyship. She can be over any land or sea, roughly one to every 1300 blocks, and never beside a cloud island or over a mountain that reaches up to her. Ships only appear in land nobody has explored yet.
+
+![The skyship from the ground: a patch of cloud with a keel poking out of it](../screenshots/skyship-from-the-ground.jpg)
+
+Get up to her with a beanstalk from a magic bean, an elytra, or a [Big Boats](https://github.com/fatlard1993/big-boats) ship with a Windborne helm. A beanstalk grows ten blocks past the cloud, so one planted under the edge of her patch comes out beside her deck.
+
+Her cloud is safe to land on from any height, and it lies close all along both sides and round the bow. It stops a block short of her hull, with more cloud a step below the gap. **Astern it is open sky**, straight down: a wake, and a long way to the ground. The boarding ladders are amidships, as at sea.
+
+![Aboard the skyship, over the cloud](../screenshots/skyship-deck.jpg)

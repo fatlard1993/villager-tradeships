@@ -14,3 +14,11 @@ Sneak and right-click any of them to trade as usual. The sloop has no bell and n
 With [Big Boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel, rated for exactly that ship: Tonnage I on a sloop or a cog, Tonnage II on a caravel, Tonnage III on a carrack. Throw a christening bottle at her and she is yours to sail, company and all.
 
 Without Big Boats the wheel is simply empty.
+
+## With Cloud Kingdoms
+
+[Cloud Kingdoms](https://github.com/fatlard1993/cloud-kingdoms) makes cloud something a ship can lie in, so with it installed [a trading ship hangs in the sky](ships.md#the-skyship) as well. Without it there is no skyship, and nothing else is different.
+
+With Big Boats beside it, her helm is Windborne already, the breeze rod bound in, so she flies the day you christen her. Her cloud stays behind when she goes. **Climb out of it before you sail**: hold jump at the wheel until she is clear, since cloud stops a hull like anything else.
+
+Her company talks and trades with Village Quests as any ship's does, and asks for what runs short up there.

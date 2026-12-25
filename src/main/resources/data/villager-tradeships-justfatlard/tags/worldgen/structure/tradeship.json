@@ -3,6 +3,10 @@
     "villager-tradeships-justfatlard:sloop",
     "villager-tradeships-justfatlard:cog",
     "villager-tradeships-justfatlard:caravel",
-    "villager-tradeships-justfatlard:carrack"
+    "villager-tradeships-justfatlard:carrack",
+    {
+      "id": "villager-tradeships-justfatlard:skyship",
+      "required": false
+    }
   ]
 }

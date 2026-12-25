@@ -3,6 +3,7 @@ package justfatlard.villager_tradeships.gametest;
 import java.util.List;
 import justfatlard.villager_tradeships.VillagerTradeships;
 import justfatlard.villager_tradeships.integration.ShipSounds;
+import justfatlard.villager_tradeships.ship.Berth;
 import justfatlard.villager_tradeships.ship.ShipType;
 import justfatlard.villager_tradeships.ship.Shipwright;
 import justfatlard.villager_tradeships.worldgen.TradeshipPiece;
@@ -68,7 +69,7 @@ public final class ShipSoundsAboard implements FabricClientGameTest {
 	}
 
 	private static TradeshipPiece piece(BlockPos at) {
-		return new TradeshipPiece(ShipType.SLOOP, at, Rotation.NONE, SEED, Shipwright.draw(ShipType.SLOOP, SEED));
+		return new TradeshipPiece(ShipType.SLOOP, Berth.SEA, at, Rotation.NONE, SEED, Shipwright.draw(ShipType.SLOOP, SEED));
 	}
 
 	/** Writes the sloop and registers her start as worldgen would; returns a spot inside her. */

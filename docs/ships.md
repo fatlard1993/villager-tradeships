@@ -13,6 +13,12 @@ Every ship is drawn from its own seed, so no two are quite alike: the hull and d
 
 ![A caravel, a cog and a sloop at sea together, each flying its own house's colours](../screenshots/fleet.jpg)
 
+## The skyship
+
+With [Cloud Kingdoms](https://github.com/fatlard1993/cloud-kingdoms) installed there is a fifth, and she is not at sea. The **skyship** is a caravel built light, pale oak and birch under white sails banded in sky blue, yellow or pink, and she hangs at cloud height in a patch of cloud of her own with two layers of her keel showing underneath. Her company and her cargo are a caravel's; her wandering traders [sell what the sky gives](company.md). How to find her and get up there is in [Finding and boarding one](finding-and-boarding.md#one-in-the-sky).
+
+![A skyship lying in her patch of cloud, white sails set](../screenshots/skyship.jpg)
+
 ## What they are carrying
 
 | Chest | Found | Holds |

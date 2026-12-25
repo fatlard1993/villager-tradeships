@@ -86,9 +86,19 @@ public final class Shipwright {
 		new Blueprint.Colours(DyeColor.ORANGE, DyeColor.WHITE),
 	};
 
+	/** The houses that sail the cloud layer, whose bands and flags are the sky's own colours. */
+	private static final Blueprint.Colours[] SKY_HOUSES = {
+		new Blueprint.Colours(DyeColor.LIGHT_BLUE, DyeColor.WHITE),
+		new Blueprint.Colours(DyeColor.LIGHT_BLUE, DyeColor.YELLOW),
+		new Blueprint.Colours(DyeColor.YELLOW, DyeColor.WHITE),
+		new Blueprint.Colours(DyeColor.PINK, DyeColor.WHITE),
+	};
+
 	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
 	private final ShipType type;
+	private final Berth berth;
+	private final long seed;
 	private final RandomSource random;
 	private final Hull hull;
 	private final Timber wood;
@@ -98,22 +108,29 @@ public final class Shipwright {
 	private final Blueprint plan = new Blueprint();
 	private final int deckY;
 
-	private Shipwright(ShipType type, long seed) {
+	private Shipwright(ShipType type, Berth berth, long seed) {
 		this.type = type;
+		this.berth = berth;
+		this.seed = seed;
 		this.random = RandomSource.create(seed);
 		this.hull = new Hull(type);
-		Timber.Pair pair = Timber.pick(random);
+		Timber.Pair pair = Timber.pick(random, berth);
 		this.wood = pair.hull();
 		this.trim = pair.deck();
-		Blueprint.Colours house = HOUSES[random.nextInt(HOUSES.length)];
+		Blueprint.Colours[] houses = berth == Berth.SKY ? SKY_HOUSES : HOUSES;
+		Blueprint.Colours house = houses[random.nextInt(houses.length)];
 		plan.colours(house);
-		this.canvas = random.nextInt(4) == 0 ? DyeColor.YELLOW : DyeColor.WHITE;
+		this.canvas = berth == Berth.SEA && random.nextInt(4) == 0 ? DyeColor.YELLOW : DyeColor.WHITE;
 		this.band = house.field();
 		this.deckY = type.deck;
 	}
 
 	public static Blueprint draw(ShipType type, long seed) {
-		return new Shipwright(type, seed).build();
+		return draw(type, Berth.SEA, seed);
+	}
+
+	public static Blueprint draw(ShipType type, Berth berth, long seed) {
+		return new Shipwright(type, berth, seed).build();
 	}
 
 	/** The block a villager of this profession works at, and so restocks at. */
@@ -148,6 +165,7 @@ public final class Shipwright {
 			case CARAVEL -> caravel();
 			case CARRACK -> carrack();
 		}
+		if (berth == Berth.SKY) CloudBed.draw(plan, type, hull, seed);
 		return plan;
 	}
 
@@ -445,6 +463,10 @@ public final class Shipwright {
 	/**
 	 * A way aboard from the water on both sides: a ladder up the hull and a gate in the bulwark at its
 	 * head. The gate is the only gap in the rail at deck level, and villagers cannot open gates.
+	 *
+	 * <p>In cloud the ladder stops a block higher, at a foot's height over the cloud's top: one hung down
+	 * into the gap beside the hull would keep the cloud under it clear, and whoever let go would fall out
+	 * of the sky.
 	 */
 	private void gangway(int z) {
 		int w = hull.halfWidth(deckY, z);
@@ -454,7 +476,7 @@ public final class Shipwright {
 			for (int y = 0; y <= deckY; y++) {
 				// The ladder needs a full face behind it, and the turn of the bilge is a stair.
 				if (y < deckY) plan.set(x, y, z, planks());
-				plan.set(x + side, y, z, ladder(out, y <= 0));
+				if (y > 0 || berth == Berth.SEA) plan.set(x + side, y, z, ladder(out, y <= 0));
 			}
 			plan.set(x, deckY + 1, z, trim.gate().defaultBlockState()
 				.setValue(BlockStateProperties.HORIZONTAL_FACING, out));

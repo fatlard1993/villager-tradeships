@@ -10,6 +10,7 @@ import justfatlard.village_quests.api.VillageQuestsAPI;
 import justfatlard.village_quests.api.Vessels;
 import justfatlard.villager_tradeships.VillagerTradeships;
 import justfatlard.villager_tradeships.ship.Bearing;
+import justfatlard.villager_tradeships.ship.Berth;
 import justfatlard.villager_tradeships.ship.Crew;
 import justfatlard.villager_tradeships.ship.ShipNames;
 import justfatlard.villager_tradeships.worldgen.ShipStructureRegistration;
@@ -70,20 +71,25 @@ public final class ShipsCompany {
 	/** The ship whose bell this is: the tradeship built around it, or the company standing near it. */
 	private static Vessels.@Nullable Vessel vessel(ServerLevel level, BlockPos bell) {
 		Long seed = null;
+		boolean aloft = false;
 		@Nullable StructureStart start = level.structureManager().getStructureWithPieceAt(bell,
 			holder -> holder.value().type() == ShipStructureRegistration.TRADESHIP);
 		if (start != null) {
 			for (StructurePiece piece : start.getPieces()) {
-				if (piece instanceof TradeshipPiece ship) seed = ship.seed();
+				if (piece instanceof TradeshipPiece ship) {
+					seed = ship.seed();
+					aloft = ship.berth() == Berth.SKY;
+				}
 			}
 		}
 		if (seed == null) {
 			for (Villager hand : level.getEntitiesOfClass(Villager.class, new AABB(bell).inflate(CREW_REACH), Crew::isCrew)) {
 				seed = Crew.ship(hand);
+				aloft = Crew.isAloft(hand);
 				if (seed != null) break;
 			}
 		}
-		return seed == null ? null : new Vessels.Vessel(ShipNames.of(seed), ShipsWork::offer);
+		return seed == null ? null : new Vessels.Vessel(ShipNames.of(seed), aloft ? ShipsWork::offerAloft : ShipsWork::offer);
 	}
 
 	/** Gives a captain the title before the name the village gave them, once. */
@@ -100,7 +106,9 @@ public final class ShipsCompany {
 		}
 		String name = VillageQuestsAPI.getVillageName(port);
 		return DialogueRegistry.Reply.of((name != null ? name : "There's a village") + ", " + Bearing.of(captain.blockPosition(), port)
-				+ ". Tie up at the shallows and walk in. They're decent people, and they pay in emeralds.")
+				+ (Crew.isAloft(captain)
+					? ". It's the getting down that takes the time. They're decent people, and they pay in emeralds."
+					: ". Tie up at the shallows and walk in. They're decent people, and they pay in emeralds."))
 			.walkAway("Thank you, Captain.");
 	}
 
@@ -112,11 +120,23 @@ public final class ShipsCompany {
 		"Somebody's been leaving melons on the beach for the turtles. The turtles don't eat melons. Nobody's told them that."
 	};
 
+	private static final String[] ALOFT_NEWS_LINES = {
+		"Passed a cloud with a tower on it at dusk. There was a light in the top window. We didn't stop to ask.",
+		"It rained out of a cloud that had no business raining. There's a pond up on that one, frogs and all.",
+		"A village rang its bell at us the whole way over. We rang back. I think they've decided we're weather.",
+		"Dropped a loaf over the side last week. The cook wants it known there was a cow, and she's fine.",
+		"Phantoms were thick as gulls on the last crossing. Good for the membrane trade, bad for the sleep."
+	};
+
 	private static final String PIRATE_NEWS =
 		"Black sails two days back, low in the water and running fast. Pillagers, at sea now. Keep your gangway up at night.";
 
 	private static DialogueRegistry.Reply news(Villager captain) {
 		var random = captain.getRandom();
+		if (Crew.isAloft(captain)) {
+			return DialogueRegistry.Reply.of(ALOFT_NEWS_LINES[random.nextInt(ALOFT_NEWS_LINES.length)])
+				.walkAway("I'll keep it in mind.");
+		}
 		boolean pirates = FabricLoader.getInstance().isModLoaded("pillager-pirates-justfatlard") && random.nextInt(3) == 0;
 		return DialogueRegistry.Reply.of(pirates ? PIRATE_NEWS : NEWS_LINES[random.nextInt(NEWS_LINES.length)])
 			.walkAway("I'll keep it in mind.");

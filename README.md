@@ -12,6 +12,7 @@ Out on open water there are trading ships now: whole, afloat, and crewed by vill
 
 - **Four ships**: the sloop is the wandering traders' own boat, out on the water without a village behind it. The cog, the caravel and the carrack belong to villager trading houses.
 - **Out at sea.** A ship only goes where it would actually float, roughly one to every 380 blocks of open ocean.
+- **With [Cloud Kingdoms](https://github.com/fatlard1993/cloud-kingdoms) installed, one hangs in the sky**: the skyship, a caravel in pale wood lying in a patch of cloud of her own, selling wind charges, breeze rods and phantom membrane. From the ground you see her keel.
 - **Every ship has a boarding ladder up each side amidships**, with a gate in the rail at the top. Swim or row up to it.
 - **Every villager aboard comes with a profession and a level already**, and has every level's trades. **They restock**, and **wandering traders** sail on every ship, and stay. **They carry sea stock.**
 - With [Village Quests](https://github.com/fatlard1993/village-quests) on the server, each villager ship is a company of its own, not a village. With [Big Boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel.
@@ -37,9 +38,10 @@ or name a particular kind, e.g. `villager-tradeships-justfatlard:carrack`.
 
 Everything about where ships go and what is on them is datapack data under `data/villager-tradeships-justfatlard/`, and can be overridden by a datapack of your own:
 
-- `worldgen/structure_set/tradeships.json`: how often ships appear, and the mix of kinds.
+- `worldgen/structure_set/tradeships.json`: how often ships appear, and the mix of kinds. `skyships.json` beside it is the skyship's.
 - `tags/worldgen/biome/has_structure/tradeship.json`: which biomes are searched. The water check still has the final say.
 - `loot_table/chests/`: the three chests.
+- `villager_trade/`, `trade_set/` and their tags: what the wandering traders aboard sell, `sea_trader` at sea and `sky_trader` aloft.
 - `worldgen/structure/<ship>.json`: the `spawn_overrides` there keeps monsters from spawning on deck at night.
 
 ### Installing

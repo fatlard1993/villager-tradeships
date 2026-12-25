@@ -22,6 +22,10 @@ public record Timber(Block planks, Block stairs, Block slab, Block log, Block fe
 	public static final Timber JUNGLE = new Timber(Blocks.JUNGLE_PLANKS, Blocks.JUNGLE_STAIRS, Blocks.JUNGLE_SLAB,
 		Blocks.JUNGLE_LOG, Blocks.JUNGLE_FENCE, Blocks.JUNGLE_FENCE_GATE, Blocks.JUNGLE_TRAPDOOR, Blocks.JUNGLE_DOOR);
 
+	public static final Timber PALE_OAK = new Timber(Blocks.PALE_OAK_PLANKS, Blocks.PALE_OAK_STAIRS,
+		Blocks.PALE_OAK_SLAB, Blocks.PALE_OAK_LOG, Blocks.PALE_OAK_FENCE, Blocks.PALE_OAK_FENCE_GATE,
+		Blocks.PALE_OAK_TRAPDOOR, Blocks.PALE_OAK_DOOR);
+
 	/** A hull wood and a deck wood. */
 	public record Pair(Timber hull, Timber deck) {}
 
@@ -36,7 +40,15 @@ public record Timber(Block planks, Block stairs, Block slab, Block log, Block fe
 		new Pair(JUNGLE, OAK),
 	};
 
-	public static Pair pick(RandomSource random) {
-		return PAIRS[random.nextInt(PAIRS.length)];
+	/** The palest woods there are, for a ship the wind has to carry. */
+	private static final Pair[] SKY_PAIRS = {
+		new Pair(BIRCH, PALE_OAK),
+		new Pair(BIRCH, PALE_OAK),
+		new Pair(PALE_OAK, BIRCH),
+	};
+
+	public static Pair pick(RandomSource random, Berth berth) {
+		Pair[] pairs = berth == Berth.SKY ? SKY_PAIRS : PAIRS;
+		return pairs[random.nextInt(pairs.length)];
 	}
 }

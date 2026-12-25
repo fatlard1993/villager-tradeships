@@ -33,6 +33,7 @@
   },
   "suggests": {
     "big-boats-justfatlard": "*",
+    "cloud-kingdoms-justfatlard": "*",
     "pandorical": "*",
     "village-quests-justfatlard": "*"
   },

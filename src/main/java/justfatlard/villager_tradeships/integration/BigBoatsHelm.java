@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The ship's wheel, when big-boats is installed: a real helm, rated for exactly the ship it stands on.
@@ -14,7 +15,8 @@ import net.minecraft.world.level.block.Block;
  * <p>A trading ship is a ship somebody could buy or take and sail away, so it comes with the one part
  * of that a player could not otherwise find aboard. The rating is the ship's own tonnage and no more -
  * a cog carries a Tonnage I helm, a carrack a Tonnage III - and the christening bottle is still the
- * player's to bring.
+ * player's to bring. A skyship's is Windborne already, a breeze rod bound into it, or she could never
+ * leave the height she hangs at.
  *
  * <p>Only reached behind an {@code isModLoaded} check: naming a big-boats type anywhere else would load
  * it whether or not big-boats is there.
@@ -23,11 +25,20 @@ public final class BigBoatsHelm {
 
 	private BigBoatsHelm() {}
 
-	public static void place(WorldGenLevel level, BlockPos pos, Direction facing, int tonnage) {
-		level.setBlock(pos, BigBoats.HELM_BLOCK.defaultBlockState().setValue(HelmBlock.FACING, facing),
-			Block.UPDATE_CLIENTS);
+	public static void place(WorldGenLevel level, BlockPos pos, Direction facing, int tonnage, boolean windborne) {
+		BlockState helmState = BigBoats.HELM_BLOCK.defaultBlockState().setValue(HelmBlock.FACING, facing);
+		level.setBlock(pos, windborne ? windborne(helmState) : helmState, Block.UPDATE_CLIENTS);
 		if (level.getBlockEntity(pos) instanceof HelmBlockEntity helm) {
 			helm.setTonnage(tonnage);
+		}
+	}
+
+	private static BlockState windborne(BlockState helm) {
+		try {
+			return helm.setValue(HelmBlock.WINDBORNE, true);
+		} catch (LinkageError e) {
+			// A Big Boats from before helms could fly: a plain helm beats a chunk that fails to generate.
+			return helm;
 		}
 	}
 }

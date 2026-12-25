@@ -10,6 +10,21 @@ Every villager aboard comes with a profession and a level already, drawn with th
 
 **They carry sea stock.** A wandering trader you meet aboard sells what the sea gives and what can only be had overseas, not the dyes and flowers of one walking the roads: coral blocks, sea pickles, nautilus shells, prismarine, sponges, glow ink, buckets of fish, cocoa beans, turtle scutes, a spyglass, and saplings from far-off shores. Each also has one rare piece: a Wreck Chart to the nearest shipwreck, a buried treasure map, turtle eggs, or now and then a Heart of the Sea. They buy fresh water and what a ship runs short of: bread, cooked fish, string and paper.
 
+**On a skyship they carry sky stock instead.** Every trader aloft sells the first three; two of the rest, drawn for that trader, come with them, and about one trader in three has a magic bean.
+
+| Sells | For | Times |
+|---|---|---|
+| 4 wind charges | 6 emeralds | 4 |
+| 1 breeze rod | 12 emeralds | 2 |
+| 1 phantom membrane | 4 emeralds | 6 |
+| 4 firework rockets | 2 emeralds | 6 |
+| 6 feathers | 1 emerald | 6 |
+| 8 cloud | 4 emeralds | 4 |
+| A spyglass | as at sea | as at sea |
+| A magic bean | 16 emeralds, as ashore | 1 |
+
+A wandering trader never restocks, so that is all each one will ever have. They buy the same things as the traders at sea.
+
 Midships on the cog, caravel and carrack stands the ship's bell, which is where the company gathers by day. The caravel and the carrack have one bunk aboard, in the captain's cabin, and whoever claims it first sleeps there.
 
 ![The carrack's main deck: seafaring villagers and wandering traders about the ship's bell](../screenshots/crew.jpg)

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 import net.minecraft.world.level.WorldGenLevel;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -45,6 +46,9 @@ public final class Crew {
 	 */
 	public static final String SHIP_TAG = VillagerTradeships.MOD_ID + ".ship.";
 
+	/** Given besides {@link #TAG} to the hands of a skyship, who trade in what the sky gives. */
+	public static final String ALOFT_TAG = VillagerTradeships.MOD_ID + ".aloft";
+
 	/** Sailors come from every village there is, so their dress is drawn rather than taken from the sea. */
 	private static final List<ResourceKey<VillagerType>> TYPES = List.of(VillagerType.DESERT, VillagerType.JUNGLE,
 		VillagerType.PLAINS, VillagerType.SAVANNA, VillagerType.SNOW, VillagerType.SWAMP, VillagerType.TAIGA);
@@ -55,6 +59,10 @@ public final class Crew {
 
 	public static boolean isCaptain(Entity entity) {
 		return entity.entityTags().contains(CAPTAIN_TAG);
+	}
+
+	public static boolean isAloft(Entity entity) {
+		return entity.entityTags().contains(ALOFT_TAG);
 	}
 
 	/** The seed of the ship this hand was put aboard, or null for one put aboard before hands knew it. */
@@ -70,13 +78,15 @@ public final class Crew {
 		return null;
 	}
 
-	public static void spawn(WorldGenLevel level, BlockPos pos, Blueprint.Crew hand, RandomSource random, long ship) {
-		String shipTag = SHIP_TAG + Long.toHexString(ship);
+	public static void spawn(WorldGenLevel level, BlockPos pos, Blueprint.Crew hand, RandomSource random, long ship,
+			Berth berth) {
+		List<String> tags = new ArrayList<>(List.of(TAG, SHIP_TAG + Long.toHexString(ship)));
+		if (berth == Berth.SKY) tags.add(ALOFT_TAG);
 		try {
 			switch (hand.hand()) {
-				case SAILOR -> villager(level, pos, hand, random, false, shipTag);
-				case CAPTAIN -> villager(level, pos, hand, random, true, shipTag);
-				case TRADER -> trader(level, pos, random, shipTag);
+				case SAILOR -> villager(level, pos, hand, random, false, tags);
+				case CAPTAIN -> villager(level, pos, hand, random, true, tags);
+				case TRADER -> trader(level, pos, random, tags);
 			}
 		} catch (Exception e) {
 			// A missing hand is a quieter ship, not a broken chunk.
@@ -93,7 +103,7 @@ public final class Crew {
 	 * would wander the deck jobless and take whichever it found first.
 	 */
 	private static void villager(WorldGenLevel level, BlockPos pos, Blueprint.Crew hand, RandomSource random,
-			boolean captain, String shipTag) {
+			boolean captain, List<String> tags) {
 		Villager villager = EntityTypes.VILLAGER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
 		if (villager == null) return;
 		villager.snapTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, random.nextFloat() * 360.0F, 0.0F);
@@ -111,13 +121,12 @@ public final class Crew {
 		villager.refreshBrain(level.getLevel());
 
 		villager.setPersistenceRequired();
-		villager.addTag(TAG);
-		villager.addTag(shipTag);
+		tags.forEach(villager::addTag);
 		if (captain) villager.addTag(CAPTAIN_TAG);
 		level.addFreshEntityWithPassengers(villager);
 	}
 
-	private static void trader(WorldGenLevel level, BlockPos pos, RandomSource random, String shipTag) {
+	private static void trader(WorldGenLevel level, BlockPos pos, RandomSource random, List<String> tags) {
 		WanderingTrader trader = EntityTypes.WANDERING_TRADER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
 		if (trader == null) return;
 		trader.snapTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, random.nextFloat() * 360.0F, 0.0F);
@@ -125,8 +134,7 @@ public final class Crew {
 		// Zero is the timer never started: a trader the spawner sends counts down from its own.
 		trader.setDespawnDelay(0);
 		trader.setPersistenceRequired();
-		trader.addTag(TAG);
-		trader.addTag(shipTag);
+		tags.forEach(trader::addTag);
 		level.addFreshEntityWithPassengers(trader);
 	}
 }

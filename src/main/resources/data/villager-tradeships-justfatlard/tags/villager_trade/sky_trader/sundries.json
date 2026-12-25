@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "villager-tradeships-justfatlard:sky_trader/emerald_firework_rocket",
+      "required": false
+    },
+    {
+      "id": "villager-tradeships-justfatlard:sky_trader/emerald_feather",
+      "required": false
+    },
+    {
+      "id": "villager-tradeships-justfatlard:sky_trader/emerald_cloud",
+      "required": false
+    },
+    {
+      "id": "villager-tradeships-justfatlard:sea_trader/emerald_spyglass",
+      "required": false
+    }
+  ]
+}

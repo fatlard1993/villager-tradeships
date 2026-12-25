@@ -83,6 +83,25 @@ dependencies {
 	}
 	compileOnly files(villageQuestsJar)
 
+	// Tests only: cloud-kingdoms, whose cloud a skyship lies in. The mod itself knows it by its names in
+	// the game's registries and names no class of it; the tests hold what those names stand for.
+	def cloudKingdomsProperties = file("../cloud-kingdoms/gradle.properties")
+	if (!cloudKingdomsProperties.exists()) {
+		throw new GradleException("../cloud-kingdoms is not checked out beside this mod - its tests read" +
+			" the cloud layer and the islands. Clone github.com/fatlard1993/cloud-kingdoms next to this one.")
+	}
+	def cloudKingdomsVersion = new Properties().with {
+		cloudKingdomsProperties.withInputStream { load(it) }
+		getProperty("mod_version")
+	}
+	def cloudKingdomsJar = file("../cloud-kingdoms/build/libs/cloud-kingdoms-justfatlard-${cloudKingdomsVersion}.jar")
+	if (!cloudKingdomsJar.exists()) {
+		throw new GradleException("cloud-kingdoms ${cloudKingdomsVersion} is not built. Run" +
+			" `mc-build cloud-kingdoms` (or ./gradlew build in ../cloud-kingdoms) first -" +
+			" this mod's tests read it.")
+	}
+	testImplementation files(cloudKingdomsJar)
+
 	testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
@@ -155,17 +174,26 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	// Silent: OpenAL's null device, the same as gametest.gradle gives the rest of the suite.
 	environment("ALSOFT_DRIVERS", "null")
 	systemProperty("pandorical.pictures", project.hasProperty("pictures"))
+	// The skyship's pictures alone, without retaking the ones at sea.
+	systemProperty("villager-tradeships.only-aloft", project.hasProperty("only-aloft"))
 	if (project.hasProperty("pictures")) {
 		// Full size only for pictures: software rendering draws the small default window far faster.
 		args("--width", "1920", "--height", "1080")
-		// And Pandorical loaded, which an ordinary run leaves out to prove the mod stands without it:
-		// the pictures are of the crew in their sea clothes, which only Pandorical draws. Without
-		// this the showcase photographed plain villagers and nothing said so.
-		def pandoricalVersion = new Properties().with {
-			file("../pandorical/gradle.properties").withInputStream { load(it) }
-			getProperty("mod_version")?.trim()
+	}
+	// An ordinary run leaves the optional mods out, to prove the mod stands without them. -Paloft loads the
+	// ones a skyship needs, Cloud Kingdoms for her cloud, Big Boats for her helm, and Pandorical, which both
+	// depend on; pictures want them too, Pandorical also for the crew's sea clothes. Without this the
+	// showcase photographed plain villagers and nothing said so.
+	if (project.hasProperty("pictures") || project.hasProperty("aloft")) {
+		def beside = ["pandorical": "pandorical", "big-boats": "big-boats-justfatlard",
+				"cloud-kingdoms": "cloud-kingdoms-justfatlard"].collect { folder, jar ->
+			def version = new Properties().with {
+				file("../${folder}/gradle.properties").withInputStream { load(it) }
+				getProperty("mod_version")?.trim()
+			}
+			file("../${folder}/build/libs/${jar}-${version}.jar").absolutePath
 		}
-		systemProperty("fabric.addMods", file("../pandorical/build/libs/pandorical-${pandoricalVersion}.jar").absolutePath)
+		systemProperty("fabric.addMods", beside.join(File.pathSeparator))
 	}
 }
 

@@ -130,6 +130,31 @@ searches are the ones a cartographer's map runs, at most once per captain per se
 `ShipsWork` is the `aboard` generator: fetch quests for what a ship uses, some for anyone and some for
 one profession. The sloop carries no bell, so none of this touches it.
 
+## The skyship
+
+She is a caravel with `"berth": "sky"` in her structure JSON. `ship/Berth` is the only switch: `Shipwright`
+draws from paler woods and the sky's colours, `CloudBed` draws the cloud she lies in, and the piece binds
+the helm Windborne and tags the hands `villager-tradeships-justfatlard.aloft`, which is how a trader knows
+which stock to sell.
+
+- **Nothing here names a class of Cloud Kingdoms.** `worldgen/CloudLayer` finds the cloud block and the
+  islands' structure type by id in the game's registries. Every data file of hers carries a
+  `fabric:load_conditions` on that mod, so without it none of them is loaded; tags name them
+  `"required": false`.
+- **Her cloud must never touch her.** Big Boats' flood fill takes any block it reaches, cloud included, and
+  the patch would put her past her helm's rating. That leaves a gap a block wide, so the patch is two
+  layers deep where the hull flares, and the upper layer's gap lies over the lower layer. The transom does
+  not flare: astern the cloud is left out altogether, so the drop is open to see.
+- **The bottom layer is at y=192.** Any lower and cloud floats up, into the hull.
+- **Islands are avoided by arithmetic.** Where a random spread puts a structure is a function of the
+  world seed, so `CloudLayer.islandNear` works out each island set's nearest candidates and loads nothing.
+  It counts every candidate as an island.
+
+`mc-test --full villager-tradeships` runs without Cloud Kingdoms, and `NoSkyWithoutClouds` holds that
+nothing of hers is registered there. `./gradlew runClientGameTest -Ptest.level=full -Paloft` loads Cloud
+Kingdoms and Big Boats too, and `SkyshipAloft` finds one the world generated, leaves her for a day and a
+night, christens her and sails. The whole suite's run loads them all and does the same.
+
 ## Testing a change
 
 `/place structure villager-tradeships-justfatlard:<ship> <x> <y> <z>` over deep ocean places one on

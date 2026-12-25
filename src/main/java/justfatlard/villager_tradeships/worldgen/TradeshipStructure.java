@@ -2,6 +2,7 @@ package justfatlard.villager_tradeships.worldgen;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import justfatlard.villager_tradeships.ship.Berth;
 import justfatlard.villager_tradeships.ship.Blueprint;
 import justfatlard.villager_tradeships.ship.ShipType;
 import justfatlard.villager_tradeships.ship.Shipwright;
@@ -9,14 +10,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseColumn;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 
 import java.util.Optional;
 /**
- * A villager trading ship riding on open water.
+ * A villager trading ship riding on open water, or in a cloud of her own.
  *
  * <p>The biome list only says where a ship may be looked for. Whether one actually goes there is
  * decided here, by sounding the water it would sit in: every point under the hull has to be sea deep
@@ -24,6 +27,9 @@ import java.util.Optional;
  * chunk that is ocean by biome but half beach, or a river too narrow to turn in, is turned down. The
  * ship is tried at all four headings before the chunk gives up on it, so a long channel still gets
  * a ship lying along it.
+ *
+ * <p>A ship whose {@code berth} is the sky needs none of that. She needs Cloud Kingdoms, whose cloud she
+ * lies in, no island of its near enough to touch, and no mountain reaching up to her keel.
  *
  * <p>{@code terrain_adaptation} has to stay {@code none} in the JSON: there is no terrain under a
  * ship to adapt, only sea floor well below the keel.
@@ -35,7 +41,10 @@ public class TradeshipStructure extends Structure {
 			Structure.settingsCodec(instance),
 			ExtraCodecs.NON_EMPTY_STRING
 				.fieldOf("ship")
-				.forGetter(structure -> structure.ship.id)
+				.forGetter(structure -> structure.ship.id),
+			ExtraCodecs.NON_EMPTY_STRING
+				.optionalFieldOf("berth", Berth.SEA.id)
+				.forGetter(structure -> structure.berth.id)
 		).apply(instance, TradeshipStructure::new));
 
 	/** Clear water kept beside the hull at full depth. */
@@ -43,15 +52,60 @@ public class TradeshipStructure extends Structure {
 	/** How far out the surface has to stay open, so a ship is not moored in a pond. */
 	private static final int SEA_ROOM = 12;
 
-	private final ShipType ship;
+	/** Open sky kept between a skyship's patch of cloud and the nearest island there could be. */
+	private static final int SKY_ROOM = 24;
+	/** Open air kept under a skyship's keel, over the highest ground below: room for the tallest tree and more. */
+	private static final int GROUND_CLEARANCE = 32;
 
-	public TradeshipStructure(StructureSettings settings, String ship) {
+	private final ShipType ship;
+	private final Berth berth;
+
+	public TradeshipStructure(StructureSettings settings, String ship, String berth) {
 		super(settings);
 		this.ship = ShipType.byId(ship);
+		this.berth = Berth.byId(berth);
 	}
 
 	@Override
 	protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+		return berth == Berth.SKY ? aloft(context) : afloat(context);
+	}
+
+	private Optional<GenerationStub> aloft(GenerationContext context) {
+		if (CloudLayer.cloud() == null) return Optional.empty();
+
+		long seed = context.random().nextLong();
+		Rotation heading = Rotation.getRandom(context.random());
+		Blueprint plan = Shipwright.draw(ship, berth, seed);
+		BoundingBox box = plan.bounds();
+		int reach = Math.max(box.maxX(), Math.max(ship.length / 2 - box.minZ(), box.maxZ() - ship.length / 2));
+		if (CloudLayer.islandNear(context.registryAccess(), context.seed(), context.chunkPos(),
+				CloudLayer.ISLAND_REACH + reach + SKY_ROOM)) {
+			return Optional.empty();
+		}
+
+		// A block over the bottom of the layer: the lower of her two layers of cloud lies on it.
+		BlockPos origin = new BlockPos(context.chunkPos().getMiddleBlockX(), CloudLayer.HEIGHT + 1,
+			context.chunkPos().getMiddleBlockZ());
+		if (!overOpenGround(context, origin, reach)) return Optional.empty();
+		return Optional.of(new GenerationStub(origin, builder ->
+			builder.addPiece(new TradeshipPiece(ship, berth, origin, heading, seed, plan))));
+	}
+
+	/** The ground under her middle and the four corners of her patch, asked of the noise and not of any chunk. */
+	private boolean overOpenGround(GenerationContext context, BlockPos origin, int reach) {
+		int highest = origin.getY() + ship.keelY() - GROUND_CLEARANCE;
+		int[][] points = {{0, 0}, {reach, reach}, {-reach, reach}, {reach, -reach}, {-reach, -reach}};
+		for (int[] point : points) {
+			if (context.chunkGenerator().getFirstFreeHeight(origin.getX() + point[0], origin.getZ() + point[1],
+					Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()) > highest) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private Optional<GenerationStub> afloat(GenerationContext context) {
 		int waterTop = context.chunkGenerator().getSeaLevel() - 1;
 		BlockPos origin = new BlockPos(
 			context.chunkPos().getMiddleBlockX(),
@@ -69,7 +123,7 @@ public class TradeshipStructure extends Structure {
 
 			Blueprint plan = Shipwright.draw(ship, seed);
 			return Optional.of(new GenerationStub(origin, builder ->
-				builder.addPiece(new TradeshipPiece(ship, origin, heading, seed, plan))));
+				builder.addPiece(new TradeshipPiece(ship, berth, origin, heading, seed, plan))));
 		}
 		return Optional.empty();
 	}

@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "cloud-kingdoms-justfatlard"
+      ]
+    }
+  ],
+  "gives": {
+    "id": "cloud-kingdoms-justfatlard:magic_bean"
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 16
+  }
+}

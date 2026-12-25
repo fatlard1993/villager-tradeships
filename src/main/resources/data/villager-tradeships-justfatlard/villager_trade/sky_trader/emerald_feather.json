@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "cloud-kingdoms-justfatlard"
+      ]
+    }
+  ],
+  "gives": {
+    "id": "minecraft:feather",
+    "count": 6
+  },
+  "max_uses": 6,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 1
+  }
+}

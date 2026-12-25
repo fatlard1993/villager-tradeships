@@ -68,14 +68,44 @@ final class ShipsWork {
 			"We've a cutlass between the lot of us, and it's rusted into its scabbard. Six iron and nobody has to find out how bad that is.")
 	);
 
+	/** What a skyship's company asks for: they are short of everything a cloud does not grow. */
+	private static final List<Need> ALOFT_NEEDS = List.of(
+		new Need(null, Items.BREAD, 12, 3,
+			"Nothing grows on a cloud. We've tried. Twelve loaves would see us to the next one."),
+		new Need(null, Items.WOOL.white(), 8, 3,
+			"The wind took a piece out of the mainsail. Eight white wool, and I'll have it patched before it takes the rest."),
+		new Need(null, Items.STRING, 16, 3,
+			"I tie myself on when I go aloft, and the line's down to a thread. Sixteen string, please. Soon."),
+		new Need(null, Items.WATER_BUCKET, 1, 3,
+			"All this cloud and not a drop to drink. One bucket of water, if you can get it up here without spilling."),
+		new Need(null, Items.LANTERN, 2, 3,
+			"The stern lantern went over the side. It was a long time before we heard it land. Two more, please."),
+		new Need("cartographer", Items.SPYGLASS, 1, 5,
+			"From up here every village is the same brown dot. Bring me a spyglass and I'll put the right names on them."),
+		new Need("librarian", Items.INK_SAC, 6, 3,
+			"The log's being kept in charcoal because the ink ran out. Six ink sacs, before the charcoal smudges what's left."),
+		new Need("cleric", Items.HONEY_BOTTLE, 3, 3,
+			"The air's thin and everyone's throat is raw with it. Three bottles of honey."),
+		new Need("leatherworker", Items.LEATHER, 6, 3,
+			"It's cold up here, and every boot aboard lets the wind in. Six leather and I'll resole the worst of them.")
+	);
+
 	static @Nullable VillagerQuest offer(Villager villager, String villagerName, int reputation, Random random) {
+		return offer(NEEDS, villager, villagerName, random);
+	}
+
+	static @Nullable VillagerQuest offerAloft(Villager villager, String villagerName, int reputation, Random random) {
+		return offer(ALOFT_NEEDS, villager, villagerName, random);
+	}
+
+	private static @Nullable VillagerQuest offer(List<Need> needs, Villager villager, String villagerName, Random random) {
 		if (random.nextFloat() >= CHANCE) return null;
 		Identifier key = BuiltInRegistries.VILLAGER_PROFESSION.getKey(
 			(VillagerProfession) villager.getVillagerData().profession().value());
 		String profession = key != null ? key.getPath() : "none";
 
 		List<Need> theirs = new ArrayList<>();
-		for (Need need : NEEDS) {
+		for (Need need : needs) {
 			if (need.profession() == null || need.profession().equals(profession)) theirs.add(need);
 		}
 		Need need = theirs.get(random.nextInt(theirs.size()));

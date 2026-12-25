@@ -2,6 +2,7 @@ package justfatlard.villager_tradeships.gametest;
 
 import justfatlard.villager_tradeships.ship.Blueprint;
 import justfatlard.villager_tradeships.ship.Crew;
+import justfatlard.villager_tradeships.ship.Berth;
 import justfatlard.villager_tradeships.ship.ShipType;
 import justfatlard.villager_tradeships.ship.Shipwright;
 import justfatlard.villager_tradeships.worldgen.TradeshipPiece;
@@ -66,7 +67,7 @@ public final class CrewAboard implements FabricClientGameTest {
 			BlockPos at = new BlockPos(x, y - 1, z);
 			server.runOnServer(s -> {
 				ServerLevel level = s.overworld();
-				new TradeshipPiece(ShipType.CARRACK, at, Rotation.NONE, SEED, plan).postProcess(level,
+				new TradeshipPiece(ShipType.CARRACK, Berth.SEA, at, Rotation.NONE, SEED, plan).postProcess(level,
 					level.structureManager(), level.getChunkSource().getGenerator(), RandomSource.create(SEED),
 					BoundingBox.infinite(), new ChunkPos(at.getX() >> 4, at.getZ() >> 4), at);
 			});
