@@ -101,56 +101,62 @@ public final class ShipsCompany {
 	private static DialogueRegistry.Reply port(Villager captain) {
 		BlockPos port = nearest(PORTS, captain, StructureTags.VILLAGE);
 		if (port == null) {
-			return DialogueRegistry.Reply.of("Nothing within a week's sail that I'd call a port. We trade with whoever rows out to us.")
+			return DialogueRegistry.Reply.of("There isn't a village near enough for us to stop at. We trade with whoever comes "
+				+ "out to the ship.")
 				.walkAway("Fair enough.");
 		}
 		String name = VillageQuestsAPI.getVillageName(port);
 		return DialogueRegistry.Reply.of((name != null ? name : "There's a village") + ", " + Bearing.of(captain.blockPosition(), port)
 				+ (Crew.isAloft(captain)
-					? ". It's the getting down that takes the time. They're decent people, and they pay in emeralds."
-					: ". Tie up at the shallows and walk in. They're decent people, and they pay in emeralds."))
+					? ". They're nice people, and they pay in emeralds. It takes a while to get down there from up here, so be "
+						+ "careful."
+					: ". They're nice people, and they pay in emeralds."))
 			.walkAway("Thank you, Captain.");
 	}
 
 	private static final String[] NEWS_LINES = {
-		"A village up the coast swears its iron golem walked into the sea and came back out a week later. Nobody asks where it went.",
-		"Wheat's dear this season and paper's cheap. If you've a farm, sell. If you've a library, buy.",
-		"The last port had a librarian who'd trade you a book for a book. Not a good book for a bad one, mind. She checked.",
-		"Fog's been thick past the reef. We rang the bell the whole way through and still nearly met a cod boat head on.",
-		"Somebody's been leaving melons on the beach for the turtles. The turtles don't eat melons. Nobody's told them that."
+		"If you give a dolphin some raw fish, it swims to the nearest shipwreck or treasure. That's how we find most of ours!",
+		"Farmers will give you an emerald for wheat, and librarians will give you one for paper. If you grow wheat and sugar "
+			+ "cane, you'll always have something to sell.",
+		"Librarians sell enchanted books. If you want a good one, talk to every librarian you meet, because they all sell "
+			+ "different ones.",
+		"If you haven't slept for three nights, phantoms come after you. We make sure everybody on this ship gets some sleep.",
+		"Turtles like seagrass. If you feed two of them, one goes back to the beach where it hatched and lays eggs. Please "
+			+ "don't step on the eggs!"
 	};
 
 	private static final String[] ALOFT_NEWS_LINES = {
-		"Passed a cloud with a tower on it at dusk. There was a light in the top window. We didn't stop to ask.",
-		"It rained out of a cloud that had no business raining. There's a pond up on that one, frogs and all.",
-		"A village rang its bell at us the whole way over. We rang back. I think they've decided we're weather.",
-		"Dropped a loaf over the side last week. The cook wants it known there was a cow, and she's fine.",
-		"Phantoms were thick as gulls on the last crossing. Good for the membrane trade, bad for the sleep."
+		"We can see pillager outposts from up here. They're tall dark towers, and there are a lot of crossbows inside, so stay "
+			+ "well away.",
+		"High up on the mountains it snows, even when it's raining down here. Bring some leather boots, so you don't sink into "
+			+ "the powder snow.",
+		"Every village has a bell. If you ring it, everybody runs indoors, so please only ring it when there's danger.",
+		"If you're going to walk about up high, bring a potion of slow falling. You can brew one with a phantom membrane.",
+		"Phantoms attack us when we've been awake too long. They're scared of cats, so I'd love to have a cat on this ship."
 	};
 
 	private static final String PIRATE_NEWS =
-		"Black sails two days back, low in the water and running fast. Pillagers, at sea now. Keep your gangway up at night.";
+		"There are pillagers at sea now, with ships of their own. Watch out for them if you go sailing.";
 
 	private static DialogueRegistry.Reply news(Villager captain) {
 		var random = captain.getRandom();
 		if (Crew.isAloft(captain)) {
 			return DialogueRegistry.Reply.of(ALOFT_NEWS_LINES[random.nextInt(ALOFT_NEWS_LINES.length)])
-				.walkAway("I'll keep it in mind.");
+				.walkAway("I'll remember that.");
 		}
 		boolean pirates = FabricLoader.getInstance().isModLoaded("pillager-pirates-justfatlard") && random.nextInt(3) == 0;
 		return DialogueRegistry.Reply.of(pirates ? PIRATE_NEWS : NEWS_LINES[random.nextInt(NEWS_LINES.length)])
-			.walkAway("I'll keep it in mind.");
+			.walkAway("I'll remember that.");
 	}
 
 	private static DialogueRegistry.Reply charts(Villager captain) {
 		BlockPos wreck = nearest(WRECKS, captain, StructureTags.SHIPWRECK);
 		if (wreck == null) {
-			return DialogueRegistry.Reply.of("Nothing marked near here but water and the odd sandbar. That's most of what a chart is.")
+			return DialogueRegistry.Reply.of("I don't have anything marked near here. Ask me again when we meet somewhere else.")
 				.walkAway("Thanks for showing me.");
 		}
-		return DialogueRegistry.Reply.of("See this cross? A wreck, " + Bearing.of(captain.blockPosition(), wreck)
-				+ ". She went down in fair weather, which tells you more about her captain than the sea. "
-				+ "Whatever she carried is still aboard. Nobody's been brave enough to look.")
+		return DialogueRegistry.Reply.of("I've got a shipwreck marked on here. It's " + Bearing.of(captain.blockPosition(), wreck)
+				+ ". Shipwrecks have chests in them, so there may be something worth finding. You'll need to dive for it.")
 			.walkAway("I'll take a look.");
 	}
 

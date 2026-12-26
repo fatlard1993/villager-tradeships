@@ -29,65 +29,70 @@ final class ShipsWork {
 
 	private static final List<Need> NEEDS = List.of(
 		new Need(null, Items.BREAD, 12, 3,
-			"The biscuit's gone soft and the soft's gone green. Twelve loaves would see us to the next port."),
+			"Our bread has gone moldy and the crew is hungry. Would you bring us 12 loaves of bread?"),
 		new Need(null, Items.BAKED_POTATO, 10, 3,
-			"Cook let the stove go out in the swell and the stores went cold and wet. Ten baked potatoes, if you can spare the fire."),
+			"The stove went out and we can't cook. Would you bring us 10 baked potatoes?"),
 		new Need(null, Items.WOOL.white(), 8, 3,
-			"The sail split along a seam in the last blow. Eight white wool and I'll have it patched by dusk."),
+			"Our sail is torn. Would you bring me 8 white wool, so I can mend it?"),
 		new Need(null, Items.STRING, 16, 3,
-			"Every line on this ship is chafed through somewhere. Sixteen string and I can lay up rope that'll hold."),
+			"Our ropes are wearing out. Would you bring me 16 string, so I can make new ones?"),
 		new Need(null, Items.DRIED_KELP_BLOCK, 4, 3,
-			"The seams are weeping below. Dried kelp packed tight stops them. Four bales would do it."),
+			"The ship is leaking. If I pack dried kelp into the gaps, the water stays out. Would you bring me 4 dried kelp "
+				+ "blocks?"),
 		new Need(null, Items.LANTERN, 2, 3,
-			"The stern lantern went over the side. Two more, so there's a spare the next time it happens."),
+			"One of our lanterns fell into the sea. Would you bring me 2 lanterns, so we have a spare?"),
 		new Need(null, Items.SPRUCE_LOG, 6, 3,
-			"Lost a spar in the squall. Spruce bends before it breaks, and that's what you want up there. Six logs."),
+			"Part of our mast broke in a storm. Would you bring me 6 spruce logs, so I can mend it?"),
 		new Need("fisherman", Items.TROPICAL_FISH_BUCKET, 1, 5,
-			"There's a fish in the warm water that's every colour at once. Bring me one alive, in a bucket. I won't believe it till I see it."),
+			"I've never seen a tropical fish up close. Would you bring me a live one in a bucket? They live in warm seas."),
 		new Need("cartographer", Items.SPYGLASS, 1, 5,
-			"I can't chart a coast I can't see. Bring me a spyglass and the first fair copy is yours."),
+			"I'm drawing a map of the coast, but I can't see far enough. Would you bring me a spyglass? You make one from "
+				+ "copper and an amethyst shard."),
 		new Need("cartographer", Items.COMPASS, 1, 4,
-			"The compass got soaked and points wherever it likes now. A dry one, please. This one can be a paperweight."),
+			"Our compass is broken. Would you bring me a new one? You make them from iron and redstone."),
 		new Need("librarian", Items.INK_SAC, 6, 3,
-			"The log's being kept in charcoal because the ink ran out. Six ink sacs, before the charcoal smudges what's left."),
+			"I write down everywhere we go, and I've run out of ink. Would you bring me 6 ink sacs? You get them from squid."),
 		new Need("cleric", Items.APPLE, 10, 4,
-			"Half the crew's gums are going soft. Fresh fruit is the cure and we haven't seen any in a month. Ten apples."),
+			"We haven't had any fresh fruit for a month. Would you bring us 10 apples?"),
 		new Need("cleric", Items.HONEY_BOTTLE, 3, 3,
-			"There's a hand below with a cough that won't quit, and I've nothing to give him. Three bottles of honey."),
+			"One of the crew has a bad cough, and honey would help. Would you bring me 3 bottles of honey?"),
 		new Need("butcher", Items.PORKCHOP, 8, 3,
-			"We're out of salt pork. Eight raw chops and I'll salt them down myself."),
+			"We've run out of meat. Would you bring us 8 raw porkchops?"),
 		new Need("farmer", Items.POTATO, 16, 3,
-			"I keep seed potatoes for whatever land we put in at next. Sixteen of them, please, firm ones."),
+			"I'd like to plant some potatoes at the next place we stop. Would you bring me 16 potatoes?"),
 		new Need("leatherworker", Items.LEATHER, 6, 3,
-			"Every boot aboard lets in the sea. Six leather and I'll resole the worst of them."),
+			"Everybody's boots are letting the water in. Would you bring me 6 leather, so I can mend them?"),
 		new Need("armorer", Items.IRON_INGOT, 6, 3,
-			"The anchor chain's rusted through two links. Six iron and I can forge new ones."),
+			"The anchor chain is rusty and I'm afraid it will break. Would you bring me 6 iron ingots, so I can make a new one?"),
 		new Need("toolsmith", Items.IRON_INGOT, 6, 3,
-			"The pump handle snapped clean off. Six iron and I can make one that won't."),
+			"The handle of our water pump snapped. Would you bring me 6 iron ingots, so I can make a new one?"),
 		new Need("weaponsmith", Items.IRON_INGOT, 6, 3,
-			"We've a cutlass between the lot of us, and it's rusted into its scabbard. Six iron and nobody has to find out how bad that is.")
+			"We've only got one sword on this ship, and it's rusty. Would you bring me 6 iron ingots, so I can make some new "
+				+ "ones?")
 	);
 
 	/** What a skyship's company asks for: they are short of everything a cloud does not grow. */
 	private static final List<Need> ALOFT_NEEDS = List.of(
 		new Need(null, Items.BREAD, 12, 3,
-			"Nothing grows on a cloud. We've tried. Twelve loaves would see us to the next one."),
+			"We can't grow wheat on a ship, and we've run out of bread. Would you bring us 12 loaves?"),
 		new Need(null, Items.WOOL.white(), 8, 3,
-			"The wind took a piece out of the mainsail. Eight white wool, and I'll have it patched before it takes the rest."),
+			"The wind tore our sail. Would you bring me 8 white wool, so I can mend it before it gets worse?"),
 		new Need(null, Items.STRING, 16, 3,
-			"I tie myself on when I go aloft, and the line's down to a thread. Sixteen string, please. Soon."),
+			"I tie myself on with a rope when I climb the mast, and it's nearly worn through. Would you bring me 16 string, so "
+				+ "I can make a new one?"),
 		new Need(null, Items.WATER_BUCKET, 1, 3,
-			"All this cloud and not a drop to drink. One bucket of water, if you can get it up here without spilling."),
+			"We've run out of water up here. Would you bring me a bucket of water?"),
 		new Need(null, Items.LANTERN, 2, 3,
-			"The stern lantern went over the side. It was a long time before we heard it land. Two more, please."),
+			"One of our lanterns fell over the side. Would you bring me 2 lanterns, so we have a spare?"),
 		new Need("cartographer", Items.SPYGLASS, 1, 5,
-			"From up here every village is the same brown dot. Bring me a spyglass and I'll put the right names on them."),
+			"I'm drawing a map, but I can't make out the villages from up here. Would you bring me a spyglass? You make one "
+				+ "from copper and an amethyst shard."),
 		new Need("librarian", Items.INK_SAC, 6, 3,
-			"The log's being kept in charcoal because the ink ran out. Six ink sacs, before the charcoal smudges what's left."),
+			"I write down everywhere we go, and I've run out of ink. Would you bring me 6 ink sacs? You get them from squid."),
 		new Need("cleric", Items.HONEY_BOTTLE, 3, 3,
-			"The air's thin and everyone's throat is raw with it. Three bottles of honey."),
+			"It's cold and windy up here, and everybody has a sore throat. Would you bring me 3 bottles of honey?"),
 		new Need("leatherworker", Items.LEATHER, 6, 3,
-			"It's cold up here, and every boot aboard lets the wind in. Six leather and I'll resole the worst of them.")
+			"It's cold up here and everybody's boots have holes in them. Would you bring me 6 leather, so I can mend them?")
 	);
 
 	static @Nullable VillagerQuest offer(Villager villager, String villagerName, int reputation, Random random) {
