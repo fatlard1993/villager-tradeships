@@ -4,6 +4,9 @@
   ],
   "group": "The world",
   "versions": {
+    "1.1.7": [
+      "Ship captains ask for supplies in plain words, and their news is true and useful."
+    ],
     "1.1.6": [
       "With Cloud Kingdoms installed, a trading skyship hangs in the clouds selling wind charges, breeze rods and phantom membrane."
     ],
