@@ -46,7 +46,7 @@ Everything about where ships go and what is on them is datapack data under `data
 
 ### Installing
 
-Server-side, with [Fabric API](https://modrinth.com/mod/fabric-api). The ships are built entirely from vanilla blocks and mobs, so players connect with an unmodified client and see everything. Pandorical is optional: with it on the server and on a player's client, that player sees the company in sea clothes; everyone else sees plain villagers. Singleplayer works too. It targets the Minecraft, Fabric Loader and Fabric API versions declared in this mod's `gradle.properties`.
+Server-side, with [Fabric API](https://modrinth.com/mod/fabric-api). The ships are built entirely from vanilla blocks and mobs, so on a server without Pandorical players connect with an unmodified client and see everything. Pandorical is optional: with it on the server the company wear sea clothes, and every Java player needs it on their own game to join. Singleplayer works too. It targets the Minecraft, Fabric Loader and Fabric API versions declared in this mod's `gradle.properties`.
 
 ### Development
 

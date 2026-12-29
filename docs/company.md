@@ -51,4 +51,4 @@ With [Pandorical](https://github.com/fatlard1993/pandorical) on the server and o
 
 The captain, whatever their trade, wears a peaked cap with a gold badge and a navy reefer jacket with gold buttons and epaulettes. The wandering traders aboard wear a broad felt hat and a long teal sea coat edged in gold over their own robes, a satchel strap across the chest.
 
-The clothes are drawn over the villagers' own textures and their professions' robes, so the badge on the belly still shows each villager's level. A cartographer keeps its monocle and a librarian its spectacles. Without Pandorical, on either side, they are plain villagers in their professions' robes.
+The clothes are drawn over the villagers' own textures and their professions' robes, so the badge on the belly still shows each villager's level. A cartographer keeps its monocle and a librarian its spectacles. On a server without Pandorical they are plain villagers in their professions' robes.
