@@ -1,5 +1,6 @@
 package justfatlard.villager_tradeships.integration;
 
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -11,6 +12,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
@@ -45,10 +47,13 @@ public final class ShipSounds {
 	}
 
 	public static boolean aboard(ServerLevel level, BlockPos pos) {
+		// Asking what stands on land still being made holds the server until it is made.
+		if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) return false;
 		boolean aboard = false;
 		var structures = level.structureManager();
-		for (var structure : structures.getAllStructuresAt(pos).keySet()) {
-			if (structure.type() != ShipStructureRegistration.TRADESHIP) continue;
+		for (var entry : structures.getAllStructuresAt(pos).entrySet()) {
+			var structure = entry.getKey();
+			if (structure.type() != ShipStructureRegistration.TRADESHIP || !startsThere(level, entry.getValue())) continue;
 			// Null where the chunk only refers to a ship whose start is elsewhere and not inside it.
 			var start = structures.getStructureAt(pos, structure);
 			// The world keeps a ship's structure where she was built after Big Boats sails her off; heard only while her hull stands there.
@@ -60,9 +65,16 @@ public final class ShipSounds {
 		return aboard;
 	}
 
+	/** Whether the chunks these structures start in are all there: one that is not would be waited for. */
+	public static boolean startsThere(ServerLevel level, LongSet starts) {
+		for (long start : starts) if (level.getChunkSource().getChunkNow(ChunkPos.getX(start), ChunkPos.getZ(start)) == null) return false;
+		return true;
+	}
+
 	/** Something of the hull down the middle of her footprint: not open air or water. */
 	private static boolean stands(ServerLevel level, BoundingBox box) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(box.getCenter().getX(), 0, box.getCenter().getZ());
+		if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) return false;
 		for (int y = box.maxY(); y >= box.minY(); y--) {
 			var state = level.getBlockState(pos.setY(y));
 			if (!state.isAir() && state.getFluidState().isEmpty()) return true;

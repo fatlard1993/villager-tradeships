@@ -9,6 +9,7 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.villager_tradeships.gametest.SmokeTest",
+			"justfatlard.villager_tradeships.gametest.NoWaitForLand",
 			"justfatlard.villager_tradeships.gametest.CrewAboard",
 			"justfatlard.villager_tradeships.gametest.NoSkyWithoutClouds",
 			"justfatlard.villager_tradeships.gametest.SkyshipAloft",
