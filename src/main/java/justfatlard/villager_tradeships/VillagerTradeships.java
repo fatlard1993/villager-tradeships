@@ -30,6 +30,11 @@ public class VillagerTradeships implements ModInitializer {
 				LOGGER.warn("Village Quests is too old to know a ship from a village; update it for the ship's company: {}", e.toString());
 			}
 		}
+		// Optional: with Block Cannon newly made ships have guns, and their crews defend them.
+		if (FabricLoader.getInstance().isModLoaded("block-cannon-justfatlard")) {
+			TradeshipRules.register();
+			justfatlard.villager_tradeships.integration.ShipGuns.register();
+		}
 		LOGGER.info("Villager Tradeships loaded");
 	}
 }

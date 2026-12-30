@@ -39,6 +39,9 @@ public final class Blueprint {
 	 */
 	public record Crew(BlockPos pos, Hand hand, ResourceKey<VillagerProfession> profession, int level) {}
 
+	/** A cannon in the rail, and the way out over the water from it. */
+	public record Gun(BlockPos pos, Direction out) {}
+
 	/** The trading house a ship sails for: the field of its flags and the lozenge on them. */
 	public record Colours(DyeColor field, DyeColor emblem) {}
 
@@ -47,6 +50,7 @@ public final class Blueprint {
 	private final List<BlockPos> banners = new ArrayList<>();
 	private final List<Crew> crew = new ArrayList<>();
 	private final List<BlockPos> cloud = new ArrayList<>();
+	private final List<Gun> guns = new ArrayList<>();
 	private BlockPos helm;
 	private Direction helmFacing = Direction.NORTH;
 	private Colours colours = new Colours(DyeColor.GREEN, DyeColor.WHITE);
@@ -110,6 +114,18 @@ public final class Blueprint {
 	public void helm(BlockPos pos, Direction facing) {
 		helm = pos.immutable();
 		helmFacing = facing;
+	}
+
+	/**
+	 * Where a Block Cannon goes, in place of the rail there. Like the helm, not a block here: the ship is
+	 * drawn the same whether or not Block Cannon is installed.
+	 */
+	public void gun(BlockPos pos, Direction out) {
+		guns.add(new Gun(pos.immutable(), out));
+	}
+
+	public List<Gun> guns() {
+		return guns;
 	}
 
 	public BlockPos helm() {

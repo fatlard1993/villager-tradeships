@@ -3,5 +3,7 @@
   "structure.villager-tradeships-justfatlard.cog": "Trading Cog",
   "structure.villager-tradeships-justfatlard.caravel": "Trading Caravel",
   "structure.villager-tradeships-justfatlard.carrack": "Trading Carrack",
-  "structure.villager-tradeships-justfatlard.skyship": "Trading Skyship"
+  "structure.villager-tradeships-justfatlard.skyship": "Trading Skyship",
+  "gamerule.villager-tradeships-justfatlard.ships_defend_themselves": "Trading ships defend themselves",
+  "gamerule.villager-tradeships-justfatlard.ships_defend_themselves.description": "With Block Cannon installed, a trading ship's company fires her guns at pirates and monsters that attack. Never at players."
 }

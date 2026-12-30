@@ -83,6 +83,24 @@ dependencies {
 	}
 	compileOnly files(villageQuestsJar)
 
+	// Optional: Block Cannon, for the guns in the rail and the company who fire them. Compile-only and
+	// never bundled, reached behind an isModLoaded check; resolved by its declared version as above.
+	def blockCannonProperties = file("../block-cannon/gradle.properties")
+	if (!blockCannonProperties.exists()) {
+		throw new GradleException("../block-cannon is not checked out beside this mod - it compiles against" +
+			" its API (integration/ShipGuns). Clone github.com/fatlard1993/block-cannon next to this one.")
+	}
+	def blockCannonVersion = new Properties().with {
+		blockCannonProperties.withInputStream { load(it) }
+		getProperty("mod_version").trim()
+	}
+	def blockCannonJar = file("../block-cannon/build/libs/block-cannon-justfatlard-${blockCannonVersion}.jar")
+	if (!blockCannonJar.exists()) {
+		throw new GradleException("block-cannon ${blockCannonVersion} is not built. Run `mc-build block-cannon`" +
+			" (or ./gradlew build in ../block-cannon) first - this mod compiles against its API.")
+	}
+	compileOnly files(blockCannonJar)
+
 	// Tests only: cloud-kingdoms, whose cloud a skyship lies in. The mod itself knows it by its names in
 	// the game's registries and names no class of it; the tests hold what those names stand for.
 	def cloudKingdomsProperties = file("../cloud-kingdoms/gradle.properties")
@@ -195,6 +213,11 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 		}
 		systemProperty("fabric.addMods", beside.join(File.pathSeparator))
 	}
+}
+
+// Other mods to load beside this one in the test game: -Ptest.addMods=<a folder of jars>.
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	if (project.hasProperty("test.addMods")) systemProperty("fabric.addMods", project.property("test.addMods"))
 }
 
 // src/gametest: the game tests, and the showcase pictures for the readme and the mod page (with

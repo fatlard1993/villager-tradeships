@@ -15,14 +15,14 @@ Out on open water there are trading ships now: whole, afloat, and crewed by vill
 - **With [Cloud Kingdoms](https://github.com/fatlard1993/cloud-kingdoms) installed, one hangs in the sky**: the skyship, a caravel in pale wood lying in a patch of cloud of her own, selling wind charges, breeze rods and phantom membrane. From the ground you see her keel.
 - **Every ship has a boarding ladder up each side amidships**, with a gate in the rail at the top. Swim or row up to it.
 - **Every villager aboard comes with a profession and a level already**, and has every level's trades. **They restock**, and **wandering traders** sail on every ship, and stay. **They carry sea stock.**
-- With [Village Quests](https://github.com/fatlard1993/village-quests) on the server, each villager ship is a company of its own, not a village. With [Big Boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel.
+- With [Village Quests](https://github.com/fatlard1993/village-quests) on the server, each villager ship is a company of its own, not a village. With [Big Boats](https://github.com/fatlard1993/big-boats) installed, every ship has a helm at its wheel. With [Block Cannon](https://github.com/fatlard1993/block-cannon) installed, every new ship has guns in her rail, and her company fires them at whatever attacks.
 
 ## Learn more
 
 - [The ships](docs/ships.md): each kind's size, rig and company, how each is drawn, and what the chests hold.
 - [Finding and boarding one](docs/finding-and-boarding.md): where ships go, and the ladders, hatches and crow's nest aboard.
 - [The company](docs/company.md): the crew's levels and trades, restocking, the wandering traders' sea stock, and what each hand wears.
-- [With other mods](docs/other-mods.md): a ship's company with Village Quests, and sailing one home with Big Boats.
+- [With other mods](docs/other-mods.md): a ship's company with Village Quests, sailing one home with Big Boats, and her guns with Block Cannon.
 
 ## For server owners
 

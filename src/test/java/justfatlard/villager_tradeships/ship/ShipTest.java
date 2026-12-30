@@ -48,7 +48,9 @@ class ShipTest {
 		int allowed = capacity - capacity / 20;
 		int largest = 0;
 		for (long seed = 0; seed < SEEDS; seed++) {
-			largest = Math.max(largest, solid(Shipwright.draw(type, seed)).size() + 1);
+			Blueprint plan = Shipwright.draw(type, seed);
+			// The helm, and with Block Cannon a rail over each gun where a small boat had none.
+			largest = Math.max(largest, solid(plan).size() + 1 + (type.railOnly() ? plan.guns().size() : 0));
 		}
 		System.out.printf("%s: largest %d of %d (Tonnage %d)%n", type.id, largest, capacity, type.tonnage);
 		assertTrue(largest <= allowed,

@@ -25,6 +25,9 @@ first as well. `integration/ShipsCompany` and `integration/ShipsWork` are the on
 a village-quests type, reached only when it is loaded; a village-quests from before `Vessels` existed
 is caught at registration and logged, and the ships stay plain villages there.
 
+The guns compile against `../block-cannon/build/libs/` the same way, so build block-cannon first too.
+`integration/ShipGuns` is the only class that names one of its types, reached only when it is loaded.
+
 ## Where it came from
 
 The hull, the rigging and the water soundings are Pillager Pirates', forked rather than shared: the
@@ -57,6 +60,27 @@ The game tests run in a client: `SmokeTest` brings a world up with the mod, and 
 through the piece worldgen uses and checks its company as a player finds it: every villager carrying
 more trades than its own level alone gives, every wandering trader staying, and every villager
 having claimed its workstation.
+
+`GunsTest` holds where the guns go, and that a ship is drawn block for block as she was before there were
+any. If you change how ships are drawn on purpose, its numbers change too: a ship half written in
+somebody's world will not match herself.
+
+`GunsAboard` puts a cog in a tank and checks what her company fires on. Give it a folder of jars to load
+with `-Ptest.addMods=<folder>`: Block Cannon and Pandorical for the guns, and Big Boats too to check they
+fall quiet once she is christened. Without Block Cannon it checks that her rail is whole. The first line it
+prints says which it found.
+
+`RaidOnTradeship` is a pirate raid from start to finish, at a level of its own: `-Ptest.level=raid` with
+Pandorical, Block Cannon, Big Boats, Village Quests and Pillager Pirates in that folder.
+
+## The guns
+
+`Shipwright.guns` notes a place for each gun on the plan and draws nothing, as the helm is noted, and
+`integration/ShipGuns` sets them there and is the company serving them. A villager goes only where its
+brain says, so one called to a gun is given somewhere to walk to; a wandering trader is simply sent.
+
+Pirates are known by having fired: a cannon shot whose owner is an illager. Nothing here names a class of
+Pillager Pirates, only the tag it gives a crew that came to attack, who are left alone until they fire.
 
 ## How a ship gets built
 

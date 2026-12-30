@@ -2,6 +2,7 @@ package justfatlard.villager_tradeships.worldgen;
 
 import justfatlard.villager_tradeships.VillagerTradeships;
 import justfatlard.villager_tradeships.integration.BigBoatsHelm;
+import justfatlard.villager_tradeships.integration.ShipGuns;
 import justfatlard.villager_tradeships.ship.Berth;
 import justfatlard.villager_tradeships.ship.Blueprint;
 import justfatlard.villager_tradeships.ship.Crew;
@@ -103,7 +104,7 @@ public class TradeshipPiece extends StructurePiece {
 	 * structure's water soundings go through this too, so they sample the water the ship will actually
 	 * be written into.
 	 */
-	static BlockPos toWorld(BlockPos origin, Rotation heading, ShipType ship, BlockPos local) {
+	public static BlockPos toWorld(BlockPos origin, Rotation heading, ShipType ship, BlockPos local) {
 		return origin.offset(local.offset(0, 0, -ship.length / 2).rotate(heading));
 	}
 
@@ -135,6 +136,7 @@ public class TradeshipPiece extends StructurePiece {
 			fillContainers(level, blueprint, chunkBox);
 			raiseBanners(level, blueprint, chunkBox);
 			placeHelm(level, blueprint, chunkBox);
+			placeGuns(level, blueprint, chunkBox);
 			for (Blueprint.Crew hand : blueprint.crew()) {
 				BlockPos at = toWorld(hand.pos());
 				if (chunkBox.isInside(at)) Crew.spawn(level, at, hand, random, seed, berth);
@@ -202,6 +204,14 @@ public class TradeshipPiece extends StructurePiece {
 		BlockPos at = toWorld(blueprint.helm());
 		if (!chunkBox.isInside(at)) return;
 		BigBoatsHelm.place(level, at, heading.rotate(blueprint.helmFacing()), ship.tonnage, berth == Berth.SKY);
+	}
+
+	private void placeGuns(WorldGenLevel level, Blueprint blueprint, BoundingBox chunkBox) {
+		if (!FabricLoader.getInstance().isModLoaded("block-cannon-justfatlard")) return;
+		for (Blueprint.Gun gun : blueprint.guns()) {
+			BlockPos at = toWorld(gun.pos());
+			if (chunkBox.isInside(at)) ShipGuns.place(level, at, heading.rotate(gun.out()), Shipwright.railOver(blueprint, gun).rotate(heading));
+		}
 	}
 
 	/**

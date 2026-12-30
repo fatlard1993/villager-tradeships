@@ -15,6 +15,25 @@ With [Big Boats](https://github.com/fatlard1993/big-boats) installed, every ship
 
 Without Big Boats the wheel is simply empty.
 
+## With Block Cannon
+
+With [Block Cannon](https://github.com/fatlard1993/block-cannon) installed, a trading ship can look after herself. There is a cannon in the rail on each side, two a side on a carrack, packed and loaded, in the wood of her rails.
+
+- **What they fire on.** A monster within 32 blocks that is after a villager. Pirates within 48, once the pirates have fired a cannon of their own: with [Pillager Pirates](https://github.com/fatlard1993/pillager-pirates) installed, that is how a trading ship answers an attack.
+- **What they leave alone.** Players, always, whatever you do to them, and any monster that is not after a villager.
+- **How it goes.** Somebody rings a bell, and one or two of the company go to the guns. The first shot comes about two seconds later. They fire stone, and gravel up close.
+- **What it costs.** No block breaks, and a shot of theirs hurts only monsters.
+
+They fire only with a player within 64 blocks, and never on peaceful. Christen her with Big Boats and her guns are yours: the company stops firing them.
+
+Ships already in your world have no guns. They are fitted when a ship is first made.
+
+To keep the company from firing:
+
+```
+/gamerule villager-tradeships-justfatlard:ships_defend_themselves false
+```
+
 ## With Cloud Kingdoms
 
 [Cloud Kingdoms](https://github.com/fatlard1993/cloud-kingdoms) makes cloud something a ship can lie in, so with it installed [a trading ship hangs in the sky](ships.md#the-skyship) as well. Without it there is no skyship, and nothing else is different.

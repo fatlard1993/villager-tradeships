@@ -165,6 +165,7 @@ public final class Shipwright {
 			case CARAVEL -> caravel();
 			case CARRACK -> carrack();
 		}
+		guns();
 		if (berth == Berth.SKY) CloudBed.draw(plan, type, hull, seed);
 		return plan;
 	}
@@ -581,6 +582,51 @@ public final class Shipwright {
 				plan.set(0, y, z, Blocks.WOOL.pick(canvas).defaultBlockState());
 			}
 		}
+	}
+
+	/**
+	 * A gun a side amidships, two on a carrack, each at the first of its stations that the company's
+	 * workbenches have left room behind. Nothing here is random: a ship half written before there were guns
+	 * has to draw the rest of herself the same.
+	 */
+	private void guns() {
+		int[][] stations = switch (type) {
+			case SLOOP -> new int[][] {{6, 7, 5}};
+			case COG -> new int[][] {{8, 9, 11, 7, 12, 5}};
+			case CARAVEL -> new int[][] {{11, 12, 10, 13, 15, 9, 16, 17}};
+			case CARRACK -> new int[][] {{14, 15, 13, 16, 11}, {20, 19, 21, 22, 23}};
+		};
+		for (int[] choice : stations) {
+			for (Direction out : new Direction[] {Direction.EAST, Direction.WEST}) {
+				for (int z : choice) {
+					BlockPos pos = new BlockPos(out.getStepX() * hull.halfWidth(deckY, z), deckY + 1, z);
+					if (!roomForAGun(pos, out)) continue;
+					plan.gun(pos, out);
+					break;
+				}
+			}
+		}
+	}
+
+	/** In a rail with nothing standing on it, open water ahead, and somewhere on deck to stand and serve it. */
+	private boolean roomForAGun(BlockPos pos, Direction out) {
+		BlockState rail = plan.get(pos.getX(), pos.getY(), pos.getZ());
+		if (rail != fence() && rail != planks()) return false;
+		BlockState over = plan.get(pos.getX(), pos.getY() + 1, pos.getZ());
+		if (type.railOnly() ? !over.isAir() : over != fence() || !plan.isOpen(pos.getX(), pos.getY() + 2, pos.getZ())) return false;
+		for (int ahead = 1; ahead <= 4; ahead++) {
+			if (!plan.isOpen(pos.getX() + out.getStepX() * ahead, pos.getY(), pos.getZ())) return false;
+		}
+		int behind = pos.getX() - out.getStepX();
+		return plan.isOpen(behind, pos.getY(), pos.getZ()) && plan.isOpen(behind, pos.getY() + 1, pos.getZ())
+			&& plan.get(behind, pos.getY() - 1, pos.getZ()).isSolid();
+	}
+
+	/** What goes over a gun so nobody climbs out across it: the rail that is there, or on a boat with a rail only one high, the rail the gun stands in. */
+	public static BlockState railOver(Blueprint plan, Blueprint.Gun gun) {
+		BlockPos at = gun.pos();
+		BlockState over = plan.get(at.getX(), at.getY() + 1, at.getZ());
+		return over.isAir() ? plan.get(at.getX(), at.getY(), at.getZ()) : over;
 	}
 
 	/** Steps of {dy, dz} out from the bow; returns where the bowsprit ends. */
