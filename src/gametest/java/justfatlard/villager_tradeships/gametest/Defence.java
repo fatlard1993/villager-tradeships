@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -139,10 +140,14 @@ final class Defence {
 		game.context.waitTicks(5);
 		game.run(level -> {
 			AbstractVillager gunner = level.getEntitiesOfClass(AbstractVillager.class, new AABB(quay.offset(-2, 0, 0)).inflate(2), Crew::isCrew).getFirst();
-			Shots.fire(level, gunner, new ItemStack(Items.STONE), 4, Vec3.atBottomCenterOf(quay.offset(-4, 0, 0)).add(0, 1.2, 0), 90, 0);
+			Shots.fire(level, gunner, new ItemStack(Items.STONE), 4, Vec3.atBottomCenterOf(quay.offset(-4, 0, 0)).add(0.4, 1.2, 0), 90, 0);
 		});
 		game.context.waitTicks(40);
 		boolean hurt = game.get(level -> HURT.contains(victim));
+		// A shot comes to rest by whoever it does not hurt, and a player picks it up. One that went by has shown nothing.
+		boolean reached = hurt || game.get(level -> victim == player() && player().getInventory().contains(new ItemStack(Items.STONE))
+			|| !level.getEntitiesOfClass(ItemEntity.class, victim.getBoundingBox().inflate(2.5), each -> each.getItem().is(Items.STONE)).isEmpty());
+		game.check("a shot at the " + EntityType.getKey(type).getPath() + " reaches it", reached, "it went by");
 		game.run(level -> {
 			clear(level);
 			player().teleportTo(quay.getX() + 8.5, quay.getY(), quay.getZ() + 8.5);
