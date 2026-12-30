@@ -59,23 +59,23 @@ final class Defence {
 		game.run(level -> player().teleportTo(quay.getX() + 8.5, quay.getY(), quay.getZ() + 1.5));
 		// Were they fired on and killed, nothing here would stay loaded for the checks that follow.
 		game.world.getServer().runCommand("effect give @a minecraft:resistance infinite 4 true");
-		game.check("her company leaves a player alone", quietFor(200), "they fired");
+		game.check("her company leaves a player alone", quiet(), "they fired");
 		game.world.getServer().runCommand("gamemode creative @a");
 		game.world.getServer().runCommand("effect clear @a");
 		game.run(level -> player().teleportTo(quay.getX() + 8.5, quay.getY(), quay.getZ() + 8.5));
 
 		game.run(level -> stand(level, EntityTypes.HUSK, 8, 1));
-		game.check("and a monster that is after nobody", quietFor(200), "they fired");
+		game.check("and a monster that is after nobody", quiet(), "they fired");
 		rule(false);
 		game.run(level -> stand(level, EntityTypes.HUSK, 8, 1).setTarget(hand(level)));
-		game.check("and everything, with the rule off", quietFor(200), "they fired");
+		game.check("and everything, with the rule off", quiet(), "they fired");
 		rule(true);
 		Mob husk = game.get(level -> {
 			Mob made = stand(level, EntityTypes.HUSK, 8, 1);
 			made.setTarget(hand(level));
 			return made;
 		});
-		game.check("they fire on a monster that is after one of them", !quietFor(600), "no shot in thirty seconds");
+		game.check("they fire on a monster that is after one of them", !quiet(), "no shot in thirty seconds");
 		game.check("and hit it", game.until(2400, level -> HURT.contains(husk)), "not once in two minutes");
 
 		standDown();
@@ -85,10 +85,10 @@ final class Defence {
 			made.setTarget(hand(level));
 			return made;
 		});
-		game.check("they hold their fire while pirates hold theirs", quietFor(200), "they fired first");
+		game.check("they hold their fire while pirates hold theirs", quiet(), "they fired first");
 		// Away over the land behind it, so all that is seen of it aboard is the shot going up.
 		game.run(level -> Shots.fire(level, pirate, new ItemStack(Items.STONE), 4, pirate.getEyePosition().add(0, 1, 0), 90, -30));
-		game.check("and fire back once pirates have fired", !quietFor(600), "no shot in thirty seconds");
+		game.check("and fire back once pirates have fired", !quiet(), "no shot in thirty seconds");
 		game.context.waitTicks(100);
 		String gone = game.get(level -> {
 			Map<BlockPos, Block> after = standing(level);
@@ -109,7 +109,7 @@ final class Defence {
 		String launched = Christened.christen(game);
 		game.check("she can be christened", launched.isEmpty(), launched);
 		game.run(level -> stand(level, EntityTypes.HUSK, 8, 1).setTarget(hand(level)));
-		game.check("once she is christened her guns are nobody's but her owner's", quietFor(200), "they fired");
+		game.check("once she is christened her guns are nobody's but her owner's", quiet(), "they fired");
 	}
 
 	/** Nothing left to fire at, and long enough for them to see it. */
@@ -118,10 +118,10 @@ final class Defence {
 		game.context.waitTicks(100);
 	}
 
-	/** Whether none of them fires for this long. */
-	private boolean quietFor(int ticks) {
+	/** Whether none of them fires in thirty seconds, which leaves a hand time to walk to the gun first. */
+	private boolean quiet() {
 		game.run(level -> shots = 0);
-		return !game.until(ticks, level -> shots > 0);
+		return !game.until(600, level -> shots > 0);
 	}
 
 	/** A trader's shot fired straight at one of these, six blocks off on the quay. Whether it was hurt. */
