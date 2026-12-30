@@ -57,8 +57,11 @@ final class Defence {
 
 		game.world.getServer().runCommand("gamemode survival @a");
 		game.run(level -> player().teleportTo(quay.getX() + 8.5, quay.getY(), quay.getZ() + 1.5));
+		// Were they fired on and killed, nothing here would stay loaded for the checks that follow.
+		game.world.getServer().runCommand("effect give @a minecraft:resistance infinite 4 true");
 		game.check("her company leaves a player alone", quietFor(200), "they fired");
 		game.world.getServer().runCommand("gamemode creative @a");
+		game.world.getServer().runCommand("effect clear @a");
 		game.run(level -> player().teleportTo(quay.getX() + 8.5, quay.getY(), quay.getZ() + 8.5));
 
 		game.run(level -> stand(level, EntityTypes.HUSK, 8, 1));
