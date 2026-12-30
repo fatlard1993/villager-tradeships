@@ -4,6 +4,9 @@
   ],
   "group": "The world",
   "versions": {
+    "1.2.0": [
+      "With Block Cannon installed, trading ships carry guns, and the crew fires on pirates and monsters that attack them, never on players. Ships already in your world stay as they are."
+    ],
     "1.1.8": [
       "Going fast into new land no longer stops the server while it asks whether you are aboard a ship."
     ],
