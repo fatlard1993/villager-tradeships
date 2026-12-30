@@ -27,6 +27,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -129,6 +131,17 @@ final class PirateRaid {
 		int dead = get(level -> DEAD.size());
 		check("no more than one of the company dies", dead <= 1 && (beaten || dead == 1), dead + " died");
 
+		// Somebody in her sight on the shore either side, whom nothing hurts, or a quiet gun has only had nobody to fire at.
+		run(level -> {
+			for (int side : new int[] {-17, 17}) {
+				Villager ashore = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
+				ashore.setNoAi(true);
+				ashore.setPersistenceRequired();
+				ashore.snapTo(berth.getX() + 6.5, berth.getY() + 1, berth.getZ() + side + 0.5, 0, 0);
+				ashore.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, MobEffectInstance.INFINITE_DURATION, 4));
+				level.addFreshEntity(ashore);
+			}
+		});
 		// They answer for thirty seconds after the pirates' last shot, and one may be in the air.
 		context.waitTicks(700);
 		int fired = get(level -> pirateShots + crewShots);
